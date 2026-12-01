@@ -1,4 +1,4 @@
-# Reversal Checker — 2026-12-01 05:02 UTC [MORNING (through last completed close)]
+# Reversal Checker — 2026-12-01 07:29 UTC [MORNING (through last completed close)]
 (needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 3/76 tickers)
 
 ## CHKP  (2026-11-30)  close=169.06  RSI=77.0  [today so far: open 168.57 -> 169.12 (+0.32%) | DELAYED]
