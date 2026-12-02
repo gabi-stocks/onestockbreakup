@@ -1,4 +1,4 @@
-# Reversal Checker — 2026-12-02 12:40 UTC [MORNING (through last completed close)]
+# Reversal Checker — 2026-12-02 14:16 UTC [MORNING (through last completed close)]
 (needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 5/76 tickers)
 
 ## USO  (2026-12-01)  close=143.55  RSI=49.0  [today so far: open 142.25 -> 143.55 (+0.91%) | DELAYED]
@@ -40,7 +40,7 @@
   >> 5/6 confirmed | mandatory(structure+volume)=False
   >> NO ENTRY - wait for confirmation
 
-## PANW  (2026-12-01)  close=397.57  RSI=62.8  [today so far: open 394.46 -> 397.77 (+0.84%) | DELAYED]
+## PANW  (2026-12-01)  close=397.57  RSI=62.8  [today so far: open 394.46 -> 397.75 (+0.83%) | DELAYED]
   [אמינות היסטורית: אמינות נמוכה] ב-5 שנים אחורה: 13 עסקאות, הצלחה אחרי 20 יום 46.2%, תשואה ממוצעת 4.89%.
   [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 32.0% מעל השפל של 20 הימים האחרונים (301.28), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 331.41 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
   [דוח כספי] דוח כספי הבא: 2027-02-16, בעוד 76 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
