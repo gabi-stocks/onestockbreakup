@@ -42,6 +42,13 @@ jobs:
           MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python reversal_checker.py
 
+      # Independent of the scanner: writes reports/index_volume.{md,json} for
+      # the daily news digest. A failure here never blocks the scanner report.
+      - name: Index trading volumes
+        if: always()
+        continue-on-error: true
+        run: python index_volume.py
+
       - name: Commit report
         run: |
           git config user.name  "github-actions[bot]"
