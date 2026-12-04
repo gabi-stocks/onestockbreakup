@@ -1,4 +1,4 @@
-# Reversal Checker — 2026-12-04 22:10 UTC [MORNING (through last completed close)]
+# Reversal Checker — 2026-12-04 23:38 UTC [MORNING (through last completed close)]
 (needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 7/76 tickers)
 
 ## PANW  (2026-12-03)  close=461.91  RSI=74.0  [today so far: open 461.29 -> 466.61 (+1.15%) | DELAYED]
