@@ -1,0 +1,44 @@
+name: MA150 Cross Check
+
+# Flags watchlist symbols that crossed their 150-day moving average from below,
+# or are approaching it from below while rising. Writes reports/ma150.{md,json}
+# for the daily news digest (whose sandbox cannot reach Yahoo Finance).
+# Independent of the Reversal Checker workflow.
+
+on:
+  schedule:
+    - cron: '20 22 * * 1-5'   # after the US close (UTC; ~17:20/18:20 ET)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repo-report-commits
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance pandas numpy
+
+      - name: Compute MA150 crosses
+        run: python ma150.py
+
+      - name: Commit report
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/ma150.md reports/ma150.json
+          git commit -m "ma150 report $(date -u +%F) $(date -u +%H:%M)" || { echo "no changes"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 10
+          done
