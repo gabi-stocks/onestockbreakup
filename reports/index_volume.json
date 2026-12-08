@@ -1,38 +1,38 @@
 {
-  "generated_at_israel": "2026-12-05 05:23",
+  "generated_at_israel": "2026-12-08 05:47",
   "source": "Yahoo Finance via yfinance (daily bars, auto_adjust=False)",
   "indexes": [
     {
       "symbol": "^IXIC",
       "name": "Nasdaq Composite",
       "name_he": "נאסד\"ק המורכב",
-      "last_date": "2026-12-04",
-      "last_volume": 7696230000,
-      "prev_date": "2026-12-03",
-      "prev_volume": 11283510000,
-      "change_pct": -31.79,
+      "last_date": "2026-12-07",
+      "last_volume": 8221011000,
+      "prev_date": "2026-12-04",
+      "prev_volume": 8907170000,
+      "change_pct": -7.7,
       "direction": "down"
     },
     {
       "symbol": "^DJI",
       "name": "Dow Jones",
       "name_he": "דאו ג'ונס",
-      "last_date": "2026-12-04",
-      "last_volume": 639694443,
-      "prev_date": "2026-12-03",
-      "prev_volume": 585960000,
-      "change_pct": 9.17,
-      "direction": "up"
+      "last_date": "2026-12-07",
+      "last_volume": 613189506,
+      "prev_date": "2026-12-04",
+      "prev_volume": 639690000,
+      "change_pct": -4.14,
+      "direction": "down"
     },
     {
       "symbol": "^GSPC",
       "name": "S&P 500",
       "name_he": "S&P 500",
-      "last_date": "2026-12-04",
-      "last_volume": 3153024000,
-      "prev_date": "2026-12-03",
-      "prev_volume": 5473540000,
-      "change_pct": -42.4,
+      "last_date": "2026-12-07",
+      "last_volume": 3197399000,
+      "prev_date": "2026-12-04",
+      "prev_volume": 4973020000,
+      "change_pct": -35.71,
       "direction": "down"
     }
   ],
