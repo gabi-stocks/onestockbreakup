@@ -1,59 +1,80 @@
-# Reversal Checker — 2026-12-09 02:15 UTC [MORNING (through last completed close)]
-(needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 3/76 tickers)
+# Reversal Checker — 2026-12-09 06:29 UTC [END-OF-DAY]
+(needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 4/76 tickers)
 
-## REGN  (2026-12-07)  close=1035.23  RSI=71.9  [today so far: open 1028.83 -> 1059.00 (+2.93%) | DELAYED]
+## REGN  (2026-12-08)  close=1060.48  RSI=75.0
   [אמינות היסטורית: אמינות גבוהה יחסית] ב-5 שנים אחורה: 10 עסקאות, הצלחה אחרי 20 יום 66.7%, תשואה ממוצעת 3.62%.
-  [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 15.2% מעל השפל של 20 הימים האחרונים (898.29), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 988.12 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
-  [דוח כספי] דוח כספי הבא: 2027-01-28, בעוד 51 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
+  [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 18.1% מעל השפל של 20 הימים האחרונים (898.29), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 988.12 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
+  [דוח כספי] דוח כספי הבא: 2027-01-28, בעוד 50 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
   [PASS] 1. Price structure (HL+HH)
          HigherLow=True, brokeSwingHigh=True (last swing high=981.55)
   [PASS] 2. Moving averages
-         close>990.48(MA10) & >965.33(MA20)=True, MA10 rising=True, MA10>MA50=True
+         close>1002.31(MA10) & >972.36(MA20)=True, MA10 rising=True, MA10>MA50=True
   [PASS] 3. MACD
-         MACD=38.26 vs Signal=36.10 (above=True), hist=2.16 rising=True
+         MACD=41.31 vs Signal=37.14 (above=True), hist=4.17 rising=True
   [PASS] 4. RSI
-         RSI=71.94 rising=True, bullishDivergence=False
-  [----] 5. Volume / RVOL
-         day up=True, RVOL=1.30, up>downVol=False, RVOL5d=1.14 (info only)
+         RSI=75.04 rising=True, bullishDivergence=False
+  [PASS] 5. Volume / RVOL
+         day up=True, RVOL=1.25, up>downVol=True, RVOL5d=1.21 (info only)
   [PASS] 6. Volume Profile POC
-         close=1035.23 vs POC=808.76 (above=True)
+         close=1060.48 vs POC=803.67 (above=True)
+  >> 6/6 confirmed | mandatory(structure+volume)=True
+  >> (would have triggered, but blocked: SPY below its 200d MA)
+  >> NO ENTRY - wait for confirmation
+
+## IBM  (2026-12-08)  close=286.19  RSI=73.1
+  [אמינות היסטורית: אמינות גבוהה יחסית] ב-5 שנים אחורה: 13 עסקאות, הצלחה אחרי 20 יום 61.5%, תשואה ממוצעת 1.2%.
+  [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 28.5% מעל השפל של 20 הימים האחרונים (222.74), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 245.01 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
+  [דוח כספי] דוח כספי הבא: 2027-01-27, בעוד 49 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
+  [----] 1. Price structure (HL+HH)
+         HigherLow=False, brokeSwingHigh=True (last swing high=249.31)
+  [PASS] 2. Moving averages
+         close>257.12(MA10) & >246.96(MA20)=True, MA10 rising=True, MA10>MA50=True
+  [PASS] 3. MACD
+         MACD=8.17 vs Signal=3.45 (above=True), hist=4.72 rising=True
+  [PASS] 4. RSI
+         RSI=73.14 rising=True, bullishDivergence=False
+  [PASS] 5. Volume / RVOL
+         day up=True, RVOL=1.75, up>downVol=False, RVOL5d=1.63 (info only)
+  [PASS] 6. Volume Profile POC
+         close=286.19 vs POC=216.81 (above=True)
   >> 5/6 confirmed | mandatory(structure+volume)=False
   >> NO ENTRY - wait for confirmation
 
-## ZIM  (2026-12-07)  close=31.79  RSI=64.4  [today so far: open 31.85 -> 32.55 (+2.20%) | DELAYED]
+## ZIM  (2026-12-08)  close=32.53  RSI=68.1
   [אמינות היסטורית: אמינות גבוהה יחסית] ב-5 שנים אחורה: 15 עסקאות, הצלחה אחרי 20 יום 60.0%, תשואה ממוצעת 8.61%.
-  [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 13.7% מעל השפל של 20 הימים האחרונים (27.95), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 30.75 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
-  [דוח כספי] דוח כספי הבא: 2027-03-08, בעוד 90 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
+  [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 16.4% מעל השפל של 20 הימים האחרונים (27.95), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 30.75 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
+  [דוח כספי] דוח כספי הבא: 2027-03-08, בעוד 89 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
   [----] 1. Price structure (HL+HH)
          HigherLow=False, brokeSwingHigh=True (last swing high=31.10)
   [PASS] 2. Moving averages
-         close>30.68(MA10) & >29.93(MA20)=True, MA10 rising=True, MA10>MA50=True
+         close>30.94(MA10) & >30.13(MA20)=True, MA10 rising=True, MA10>MA50=True
   [PASS] 3. MACD
-         MACD=0.56 vs Signal=0.37 (above=True), hist=0.19 rising=True
+         MACD=0.68 vs Signal=0.43 (above=True), hist=0.24 rising=True
   [PASS] 4. RSI
-         RSI=64.37 rising=True, bullishDivergence=False
+         RSI=68.14 rising=True, bullishDivergence=False
   [PASS] 5. Volume / RVOL
-         day up=True, RVOL=1.13, up>downVol=True, RVOL5d=0.97 (info only)
+         day up=True, RVOL=1.20, up>downVol=True, RVOL5d=1.01 (info only)
   [PASS] 6. Volume Profile POC
-         close=31.79 vs POC=28.32 (above=True)
+         close=32.53 vs POC=29.27 (above=True)
   >> 5/6 confirmed | mandatory(structure+volume)=False
   >> NO ENTRY - wait for confirmation
 
-## LAES  (2026-12-07)  close=3.72  RSI=81.3  [today so far: open 3.55 -> 2.92 (-17.75%) | DELAYED]
-  [אמינות היסטורית: אין נתונים] לא נמצאו נתוני בדיקה היסטורית למניה הזו.
-  [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 322.2% מעל השפל של 20 הימים האחרונים (0.88), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 0.97 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
-  [דוח כספי] דוח כספי הבא: 2027-03-22, בעוד 104 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
-  [----] 1. Price structure (HL+HH)
-         HigherLow=False, brokeSwingHigh=True (last swing high=1.26)
+## CHKP  (2026-12-08)  close=181.46  RSI=73.2
+  [אמינות היסטורית: אמינות בינונית] ב-5 שנים אחורה: 16 עסקאות, הצלחה אחרי 20 יום 53.3%, תשואה ממוצעת -1.13%.
+  [תזמון כניסה: מאוחרת ⚠️] המחיר כבר 29.2% מעל השפל של 20 הימים האחרונים (140.4), ולכן הכניסה מאוחרת: פקודת העצירה רחוקה יותר והסיכון גבוה יותר. זה לא אומר שהעלייה נגמרה, אבל בבדיקה על 5 שנים אותות מאוחרים הצליחו בפחות מקרים מאותות שנכנסו קרוב לשפל. כדאי לשקול כניסה בתיקון אל 154.44 ומטה (עד 10% מעל השפל), או בכמות קטנה יותר.
+  [דוח כספי] דוח כספי הבא: 2027-02-18, בעוד 71 ימים. מחוץ לחלון העסקה של כ-20 ימי מסחר.
+  [PASS] 1. Price structure (HL+HH)
+         HigherLow=True, brokeSwingHigh=True (last swing high=152.99)
   [PASS] 2. Moving averages
-         close>2.20(MA10) & >1.72(MA20)=True, MA10 rising=True, MA10>MA50=True
-  [PASS] 3. MACD
-         MACD=0.44 vs Signal=0.12 (above=True), hist=0.32 rising=True
+         close>170.61(MA10) & >160.58(MA20)=True, MA10 rising=True, MA10>MA50=True
+  [----] 3. MACD
+         MACD=8.58 vs Signal=6.56 (above=True), hist=2.01 rising=False
   [PASS] 4. RSI
-         RSI=81.29 rising=True, bullishDivergence=True
+         RSI=73.23 rising=True, bullishDivergence=False
   [PASS] 5. Volume / RVOL
-         day up=True, RVOL=2.01, up>downVol=True, RVOL5d=12.99 (info only)
+         day up=True, RVOL=1.51, up>downVol=True, RVOL5d=1.46 (info only)
   [PASS] 6. Volume Profile POC
-         close=3.72 vs POC=3.53 (above=True)
-  >> 5/6 confirmed | mandatory(structure+volume)=False
+         close=181.46 vs POC=136.89 (above=True)
+  >> 5/6 confirmed | mandatory(structure+volume)=True
+  >> (would have triggered, but blocked: SPY below its 200d MA)
   >> NO ENTRY - wait for confirmation
