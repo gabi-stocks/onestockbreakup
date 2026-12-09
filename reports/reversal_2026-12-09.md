@@ -1,4 +1,4 @@
-# Reversal Checker — 2026-12-09 00:57 UTC [MORNING (through last completed close)]
+# Reversal Checker — 2026-12-09 02:15 UTC [MORNING (through last completed close)]
 (needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 3/76 tickers)
 
 ## REGN  (2026-12-07)  close=1035.23  RSI=71.9  [today so far: open 1028.83 -> 1059.00 (+2.93%) | DELAYED]
