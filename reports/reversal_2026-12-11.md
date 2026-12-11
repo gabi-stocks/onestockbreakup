@@ -1,4 +1,4 @@
-# Reversal Checker — 2026-12-11 08:18 UTC [MORNING (through last completed close)]
+# Reversal Checker — 2026-12-11 11:25 UTC [END-OF-DAY]
 (needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 0/76 tickers)
 
 אף מניה לא עמדה היום בתנאי הסינון (טריגר מלא, התראה מוקדמת או 5/6 לפחות).
