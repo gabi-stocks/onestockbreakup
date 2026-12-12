@@ -1,4 +1,4 @@
-# Reversal Checker — 2026-12-12 07:14 UTC [MORNING (through last completed close)]
+# Reversal Checker — 2026-12-12 08:33 UTC [MORNING (through last completed close)]
 (needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 4/76 tickers)
 
 ## CHWY  (2026-12-11)  close=26.72  RSI=73.4  [today so far: open 25.13 -> 26.70 (+6.27%) | DELAYED]
