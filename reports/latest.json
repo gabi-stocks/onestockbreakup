@@ -388,7 +388,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 24.42 -> 24.82 (+1.64%) | DELAYED]",
+    "context": "  [today so far: open 24.37 -> 24.82 (+1.85%) | DELAYED]",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -830,7 +830,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 157.62 -> 159.14 (+0.97%) | DELAYED]",
+    "context": "  [today so far: open 157.62 -> 159.11 (+0.95%) | DELAYED]",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1666,7 +1666,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 38.97 -> 39.08 (+0.28%) | DELAYED]",
+    "context": "  [today so far: open 38.70 -> 39.08 (+0.98%) | DELAYED]",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1894,7 +1894,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 263.20 -> 265.89 (+1.02%) | DELAYED]",
+    "context": "  [today so far: open 261.98 -> 265.89 (+1.49%) | DELAYED]",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2046,7 +2046,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 130.69 -> 130.23 (-0.35%) | DELAYED]",
+    "context": "  [today so far: open 130.69 -> 130.24 (-0.34%) | DELAYED]",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4780,7 +4780,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 33.35 -> 32.52 (-2.49%) | DELAYED]",
+    "context": "  [today so far: open 33.40 -> 32.52 (-2.63%) | DELAYED]",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5084,7 +5084,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 363.51 -> 359.73 (-1.04%) | DELAYED]",
+    "context": "  [today so far: open 362.93 -> 359.73 (-0.88%) | DELAYED]",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -5540,7 +5540,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 3.12 -> 2.98 (-4.48%) | DELAYED]",
+    "context": "  [today so far: open 3.08 -> 2.98 (-3.09%) | DELAYED]",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": true,

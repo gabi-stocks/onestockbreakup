@@ -1,5 +1,5 @@
 {
-  "generated_at_israel": "2026-12-17 00:20",
+  "generated_at_israel": "2026-12-17 01:19",
   "source": "Yahoo Finance via yfinance (daily bars, auto_adjust=False)",
   "indexes": [
     {
@@ -7,10 +7,10 @@
       "name": "Nasdaq Composite",
       "name_he": "נאסד\"ק המורכב",
       "last_date": "2026-12-16",
-      "last_volume": 8552525000,
+      "last_volume": 8589333000,
       "prev_date": "2026-12-15",
       "prev_volume": 9724170000,
-      "change_pct": -12.05,
+      "change_pct": -11.67,
       "direction": "down"
     },
     {

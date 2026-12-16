@@ -1,4 +1,4 @@
-# Reversal Checker — 2026-12-16 22:20 UTC [MORNING (through last completed close)]
+# Reversal Checker — 2026-12-16 23:19 UTC [MORNING (through last completed close)]
 (needs >= 4/6 + mandatory structure & volume; showing only BUY_TRIGGER, EARLY ALERT or >= 5/6 confirmed, 2/77 tickers)
 
 ## SPCX  (2026-12-15)  close=149.25  RSI=59.8  [today so far: open 150.52 -> 147.14 (-2.25%) | DELAYED]
