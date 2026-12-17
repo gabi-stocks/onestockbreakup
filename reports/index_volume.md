@@ -1,6 +1,6 @@
 # מחזורי מסחר – מדדים מרכזיים
 
-נוצר: 2026-12-17 01:19 (שעון ישראל). מקור: Yahoo Finance via yfinance (daily bars, auto_adjust=False).
+נוצר: 2026-12-17 04:04 (שעון ישראל). מקור: Yahoo Finance via yfinance (daily bars, auto_adjust=False).
 
 | מדד | יום אחרון | מחזור | יום קודם | מחזור | שינוי |
 |---|---|---|---|---|---|
