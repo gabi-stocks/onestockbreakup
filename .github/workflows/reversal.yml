@@ -2,16 +2,19 @@ name: Reversal Checker
 
 on:
   schedule:
-    # All times UTC (GitHub Actions cron doesn't shift for DST -- these are
-    # tuned for US market hours; expect ~30-60min drift around US DST changes
-    # in Mar/Nov since NYSE open is fixed in ET, not UTC).
-    - cron: '45 14 * * 1-5'   # ~market open (soon after 9:30 ET)
-    - cron: '0 17 * * 1-5'    # midday check
-    - cron: '0 22 * * 1-5'    # after close -- full daily candle, most reliable read
+    # Once a day, after the US close (UTC) -- full daily candle, most reliable
+    # read, and a single email per day. GitHub may delay scheduled runs.
+    - cron: '0 22 * * 1-5'
   workflow_dispatch:        # manual run from the Actions tab
 
 permissions:
   contents: write
+
+# Never run two reversal checks at the same time (avoids duplicate emails)
+# and don't clash with other workflows that commit reports.
+concurrency:
+  group: repo-report-commits
+  cancel-in-progress: false
 
 jobs:
   run:
@@ -27,16 +30,13 @@ jobs:
 
       - name: Run reversal checker
         env:
-          TICKERS: "ORCL"                 # e.g. "ORCL,RKLB,QCOM,TEM,GEHC"
+          TICKERS: "ORCL"                 # fallback only; tickers.txt takes priority
           MIN_SIGNALS: "4"
-          # Intraday runs (market-open / midday) analyze only the last COMPLETED
-          # daily candle + a delayed intraday context line; the 22:00 UTC run
-          # uses today's full closed candle. Manual (workflow_dispatch) runs
-          # default to MORNING_MODE=true since there's no finished candle yet
-          # mid-session -- switch to a full end-of-day run any time via inputs
-          # or just wait for the 22:00 UTC scheduled run.
-          MORNING_MODE: ${{ (github.event.schedule == '0 22 * * 1-5') && 'false' || 'true' }}
-          EMAIL_ONLY_ON_TRIGGER: "true"   # only email when a BUY_TRIGGER actually fires
+          # The scheduled after-close run uses today's full closed candle.
+          # Manual (workflow_dispatch) runs default to MORNING_MODE=true since
+          # mid-session there's no finished candle yet.
+          MORNING_MODE: ${{ (github.event_name == 'schedule') && 'false' || 'true' }}
+          EMAIL_ONLY_ON_TRIGGER: "true"
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
@@ -54,5 +54,8 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add reports/ || true
-          git commit -m "reversal report $(date -u +%F) $(date -u +%H:%M)" || echo "no changes"
-          git push || echo "nothing to push"
+          git commit -m "reversal report $(date -u +%F) $(date -u +%H:%M)" || { echo "no changes"; exit 0; }
+          for i in 1 2 3; do
+            git pull --rebase origin main && git push && break
+            sleep 10
+          done
