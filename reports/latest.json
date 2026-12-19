@@ -8,7 +8,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 119.06 -> 120.24 (+0.99%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": true,
@@ -22,7 +22,7 @@
       "2_moving_averages": "close>102.21(MA10) & >105.13(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-3.02 vs Signal=-5.58 (above=True), hist=2.56 rising=True",
       "4_rsi": "RSI=58.99 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.17, up>downVol=True, RVOL5d=1.72 (info only)",
+      "5_volume": "day up=True, RVOL=1.18, up>downVol=True, RVOL5d=1.73 (info only)",
       "6_volume_profile": "close=120.01 vs POC=144.24 (above=False)"
     },
     "he_values": {
@@ -30,7 +30,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 120.01 \u05de\u05e2\u05dc <bdi>MA10</bdi> (102.21)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (105.13)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 100.46, \u05d4\u05d9\u05d5\u05dd 102.21)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 118.67 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -3.02 \u05de\u05d5\u05dc Signal -5.58 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 2.56, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 59.0, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.17</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.72 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.18</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.73 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>144.24</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 120.01, 16.8% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 144.24,
@@ -84,7 +84,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 41.54 -> 42.01 (+1.13%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -160,7 +160,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 166.16 -> 169.98 (+2.30%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -236,7 +236,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 64.75 -> 68.00 (+5.02%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -250,7 +250,7 @@
       "2_moving_averages": "close>59.24(MA10) & >58.88(MA20)=True, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-2.22 vs Signal=-2.82 (above=True), hist=0.60 rising=True",
       "4_rsi": "RSI=55.48 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.48, up>downVol=True, RVOL5d=0.67 (info only)",
+      "5_volume": "day up=True, RVOL=1.49, up>downVol=True, RVOL5d=0.67 (info only)",
       "6_volume_profile": "close=65.79 vs POC=62.01 (above=True)"
     },
     "he_values": {
@@ -258,7 +258,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 65.79 \u05de\u05e2\u05dc <bdi>MA10</bdi> (59.24)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (58.88)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 59.55, \u05d4\u05d9\u05d5\u05dd 59.24)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 66.33 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -2.22 \u05de\u05d5\u05dc Signal -2.82 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.60, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 55.5, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.48</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.67 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.49</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.67 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>62.01</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 65.79, 6.1% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 62.01,
@@ -312,7 +312,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 77.39 -> 78.02 (+0.81%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -388,7 +388,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 26.04 -> 26.72 (+2.61%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -464,7 +464,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 1025.00 -> 1030.50 (+0.54%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -540,7 +540,7 @@
     "mandatory_met": true,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 137.47 -> 143.74 (+4.56%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -608,7 +608,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 12.15 -> 11.92 (-1.89%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -684,7 +684,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 55.43 -> 58.73 (+5.95%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -698,7 +698,7 @@
       "2_moving_averages": "close>56.26(MA10) & >54.18(MA20)=True, MA10 rising=False, MA10>MA50=True",
       "3_macd": "MACD=0.05 vs Signal=-0.20 (above=True), hist=0.25 rising=False",
       "4_rsi": "RSI=51.33 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.36, up>downVol=False, RVOL5d=1.22 (info only)",
+      "5_volume": "day up=True, RVOL=1.37, up>downVol=False, RVOL5d=1.22 (info only)",
       "6_volume_profile": "close=56.75 vs POC=63.98 (above=False)"
     },
     "he_values": {
@@ -706,7 +706,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 56.75 \u05de\u05e2\u05dc <bdi>MA10</bdi> (56.26)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (54.18)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 57.08, \u05d4\u05d9\u05d5\u05dd 56.26)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 55.93 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05db\u05df</span>",
       "3_macd": "MACD 0.05 \u05de\u05d5\u05dc Signal -0.20 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.25, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 51.3, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.36</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.22 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.37</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.22 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>63.98</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 56.75, 11.3% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 63.98,
@@ -760,7 +760,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 274.45 -> 278.17 (+1.36%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -836,7 +836,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 172.12 -> 173.85 (+1.00%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -850,7 +850,7 @@
       "2_moving_averages": "close>152.58(MA10) & >147.42(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-3.90 vs Signal=-8.93 (above=True), hist=5.03 rising=True",
       "4_rsi": "RSI=58.63 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.12, up>downVol=False, RVOL5d=0.82 (info only)",
+      "5_volume": "day up=True, RVOL=1.13, up>downVol=False, RVOL5d=0.83 (info only)",
       "6_volume_profile": "close=176.69 vs POC=145.11 (above=True)"
     },
     "he_values": {
@@ -858,7 +858,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 176.69 \u05de\u05e2\u05dc <bdi>MA10</bdi> (152.58)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (147.42)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 150.54, \u05d4\u05d9\u05d5\u05dd 152.58)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 181.64 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -3.90 \u05de\u05d5\u05dc Signal -8.93 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 5.03, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 58.6, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.12</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.82 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.13</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.83 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>145.11</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 176.69, 21.8% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 145.11,
@@ -918,7 +918,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 9.10 -> 10.12 (+11.27%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -994,7 +994,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 25.92 -> 26.50 (+2.24%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": true,
@@ -1070,7 +1070,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 33.02 -> 32.26 (-2.29%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1084,7 +1084,7 @@
       "2_moving_averages": "close>34.27(MA10) & >34.83(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-0.79 vs Signal=-0.71 (above=False), hist=-0.08 rising=False",
       "4_rsi": "RSI=42.69 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.66, up>downVol=True, RVOL5d=0.84 (info only)",
+      "5_volume": "day up=True, RVOL=1.68, up>downVol=True, RVOL5d=0.84 (info only)",
       "6_volume_profile": "close=34.01 vs POC=33.97 (above=True)"
     },
     "he_values": {
@@ -1092,7 +1092,7 @@
       "2_moving_averages": "\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 34.01 \u05de\u05e2\u05dc <bdi>MA10</bdi> (34.27)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (34.83)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 34.67, \u05d4\u05d9\u05d5\u05dd 34.27)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 36.47 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -0.79 \u05de\u05d5\u05dc Signal -0.71 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05dc\u05d0)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 -0.08, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 42.7, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.66</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.84 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.68</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.84 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>33.97</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 34.01, 0.1% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 33.97,
@@ -1146,7 +1146,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 85.57 -> 85.61 (+0.04%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1222,7 +1222,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 269.62 -> 272.38 (+1.02%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1298,7 +1298,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 25.22 -> 26.52 (+5.15%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1374,7 +1374,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 390.81 -> 398.34 (+1.93%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1450,7 +1450,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 128.09 -> 130.74 (+2.07%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1526,7 +1526,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 26.88 -> 27.38 (+1.86%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1602,7 +1602,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 32.62 -> 32.83 (+0.64%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": true,
@@ -1678,7 +1678,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 39.63 -> 39.58 (-0.13%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1754,7 +1754,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 342.37 -> 345.89 (+1.03%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1830,7 +1830,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 445.00 -> 450.76 (+1.29%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1906,7 +1906,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 279.32 -> 282.92 (+1.29%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -1920,7 +1920,7 @@
       "2_moving_averages": "close>275.61(MA10) & >279.09(MA20)=True, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-7.09 vs Signal=-7.04 (above=False), hist=-0.05 rising=False",
       "4_rsi": "RSI=47.72 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=0.95, up>downVol=False, RVOL5d=1.01 (info only)",
+      "5_volume": "day up=True, RVOL=0.96, up>downVol=False, RVOL5d=1.01 (info only)",
       "6_volume_profile": "close=279.92 vs POC=284.44 (above=False)"
     },
     "he_values": {
@@ -1928,7 +1928,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 279.92 \u05de\u05e2\u05dc <bdi>MA10</bdi> (275.61)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (279.09)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 279.36, \u05d4\u05d9\u05d5\u05dd 275.61)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 298.81 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -7.09 \u05de\u05d5\u05dc Signal -7.04 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05dc\u05d0)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 -0.05, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 47.7, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.95</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.01 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.96</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.01 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>284.44</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 279.92, 1.6% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 284.44,
@@ -1982,7 +1982,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 331.63 -> 335.42 (+1.14%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2058,7 +2058,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 134.89 -> 138.85 (+2.93%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2134,7 +2134,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 24.68 -> 25.05 (+1.50%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -2210,7 +2210,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 103.50 -> 102.55 (-0.92%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2224,7 +2224,7 @@
       "2_moving_averages": "close>92.53(MA10) & >102.91(MA20)=True, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-12.14 vs Signal=-13.79 (above=True), hist=1.65 rising=True",
       "4_rsi": "RSI=48.17 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.33, up>downVol=True, RVOL5d=0.89 (info only)",
+      "5_volume": "day up=True, RVOL=1.34, up>downVol=True, RVOL5d=0.89 (info only)",
       "6_volume_profile": "close=107.14 vs POC=169.32 (above=False)"
     },
     "he_values": {
@@ -2232,7 +2232,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 107.14 \u05de\u05e2\u05dc <bdi>MA10</bdi> (92.53)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (102.91)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 95.21, \u05d4\u05d9\u05d5\u05dd 92.53)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 135.23 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -12.14 \u05de\u05d5\u05dc Signal -13.79 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.65, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 48.2, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.33</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.89 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.34</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.89 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>169.32</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 107.14, 36.7% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 169.32,
@@ -2286,7 +2286,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 72.50 -> 78.42 (+8.17%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2362,7 +2362,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 2.05 -> 1.97 (-4.15%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2438,7 +2438,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 137.65 -> 138.86 (+0.88%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2452,7 +2452,7 @@
       "2_moving_averages": "close>128.94(MA10) & >139.63(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-13.73 vs Signal=-14.83 (above=True), hist=1.10 rising=True",
       "4_rsi": "RSI=43.84 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.17, up>downVol=True, RVOL5d=1.28 (info only)",
+      "5_volume": "day up=True, RVOL=1.18, up>downVol=True, RVOL5d=1.28 (info only)",
       "6_volume_profile": "close=137.77 vs POC=166.03 (above=False)"
     },
     "he_values": {
@@ -2460,7 +2460,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 137.77 \u05de\u05e2\u05dc <bdi>MA10</bdi> (128.94)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (139.63)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 133.06, \u05d4\u05d9\u05d5\u05dd 128.94)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 175.92 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -13.73 \u05de\u05d5\u05dc Signal -14.83 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.10, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 43.8, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.17</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.28 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.18</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.28 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>166.03</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 137.77, 17.0% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 166.03,
@@ -2514,7 +2514,7 @@
     "mandatory_met": true,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 187.02 -> 194.01 (+3.74%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -2528,7 +2528,7 @@
       "2_moving_averages": "close>161.06(MA10) & >165.78(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-7.51 vs Signal=-11.77 (above=True), hist=4.26 rising=True",
       "4_rsi": "RSI=56.88 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=2.05, up>downVol=True, RVOL5d=1.16 (info only)",
+      "5_volume": "day up=True, RVOL=2.06, up>downVol=True, RVOL5d=1.17 (info only)",
       "6_volume_profile": "close=192.60 vs POC=243.10 (above=False)"
     },
     "he_values": {
@@ -2536,7 +2536,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 192.60 \u05de\u05e2\u05dc <bdi>MA10</bdi> (161.06)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (165.78)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 160.07, \u05d4\u05d9\u05d5\u05dd 161.06)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 194.60 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -7.51 \u05de\u05d5\u05dc Signal -11.77 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 4.26, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 56.9, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>2.05</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.16 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>2.06</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.17 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>243.10</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 192.60, 20.8% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 243.1,
@@ -2596,7 +2596,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 79.25 -> 79.00 (-0.32%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2672,7 +2672,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 152.14 -> 151.40 (-0.48%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -2734,7 +2734,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 9.12 -> 10.14 (+11.13%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2810,7 +2810,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 136.39 -> 136.50 (+0.08%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2888,7 +2888,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 801.25 -> 815.91 (+1.83%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2964,7 +2964,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 12.92 -> 13.69 (+6.00%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -2978,7 +2978,7 @@
       "2_moving_averages": "close>13.01(MA10) & >13.68(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-2.31 vs Signal=-2.69 (above=True), hist=0.38 rising=True",
       "4_rsi": "RSI=40.23 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=1.19, up>downVol=False, RVOL5d=1.19 (info only)",
+      "5_volume": "day up=True, RVOL=1.20, up>downVol=False, RVOL5d=1.20 (info only)",
       "6_volume_profile": "close=13.19 vs POC=41.52 (above=False)"
     },
     "he_values": {
@@ -2986,7 +2986,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 13.19 \u05de\u05e2\u05dc <bdi>MA10</bdi> (13.01)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (13.68)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 13.71, \u05d4\u05d9\u05d5\u05dd 13.01)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 20.43 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -2.31 \u05de\u05d5\u05dc Signal -2.69 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.38, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 40.2, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.19</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.19 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.20</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.20 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>41.52</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 13.19, 68.2% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 41.52,
@@ -3040,7 +3040,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 130.16 -> 133.57 (+2.62%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": false,
@@ -3116,7 +3116,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 169.83 -> 175.35 (+3.25%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3192,7 +3192,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 322.19 -> 327.82 (+1.75%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3300,7 +3300,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 229.00 -> 233.79 (+2.09%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3376,7 +3376,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 303.58 -> 304.90 (+0.43%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3452,7 +3452,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 24.98 -> 25.90 (+3.65%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3466,7 +3466,7 @@
       "2_moving_averages": "close>26.55(MA10) & >30.02(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-3.77 vs Signal=-3.72 (above=False), hist=-0.05 rising=True",
       "4_rsi": "RSI=28.25 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.74, up>downVol=False, RVOL5d=1.01 (info only)",
+      "5_volume": "day up=True, RVOL=0.75, up>downVol=False, RVOL5d=1.02 (info only)",
       "6_volume_profile": "close=26.05 vs POC=36.16 (above=False)"
     },
     "he_values": {
@@ -3474,7 +3474,7 @@
       "2_moving_averages": "\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 26.05 \u05de\u05e2\u05dc <bdi>MA10</bdi> (26.55)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (30.02)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 27.81, \u05d4\u05d9\u05d5\u05dd 26.55)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 38.35 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -3.77 \u05de\u05d5\u05dc Signal -3.72 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05dc\u05d0)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 -0.05, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 28.2, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.74</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.01 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.75</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.02 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>36.16</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 26.05, 28.0% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 36.16,
@@ -3528,7 +3528,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 89.86 -> 93.48 (+4.02%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3542,7 +3542,7 @@
       "2_moving_averages": "close>95.85(MA10) & >100.51(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-10.99 vs Signal=-11.85 (above=True), hist=0.87 rising=False",
       "4_rsi": "RSI=37.61 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=0.86, up>downVol=True, RVOL5d=0.93 (info only)",
+      "5_volume": "day up=True, RVOL=0.87, up>downVol=True, RVOL5d=0.93 (info only)",
       "6_volume_profile": "close=92.87 vs POC=172.45 (above=False)"
     },
     "he_values": {
@@ -3550,7 +3550,7 @@
       "2_moving_averages": "\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 92.87 \u05de\u05e2\u05dc <bdi>MA10</bdi> (95.85)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (100.51)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 98.45, \u05d4\u05d9\u05d5\u05dd 95.85)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 132.10 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -10.99 \u05de\u05d5\u05dc Signal -11.85 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.87, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 37.6, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.86</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.93 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.87</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.93 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>172.45</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 92.87, 46.1% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 172.45,
@@ -3604,7 +3604,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 70.93 -> 73.50 (+3.63%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3618,7 +3618,7 @@
       "2_moving_averages": "close>68.61(MA10) & >68.77(MA20)=True, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-3.66 vs Signal=-4.49 (above=True), hist=0.83 rising=False",
       "4_rsi": "RSI=49.31 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.25, up>downVol=True, RVOL5d=0.95 (info only)",
+      "5_volume": "day up=True, RVOL=1.26, up>downVol=True, RVOL5d=0.95 (info only)",
       "6_volume_profile": "close=72.43 vs POC=112.84 (above=False)"
     },
     "he_values": {
@@ -3626,7 +3626,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 72.43 \u05de\u05e2\u05dc <bdi>MA10</bdi> (68.61)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (68.77)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 69.77, \u05d4\u05d9\u05d5\u05dd 68.61)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 81.88 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -3.66 \u05de\u05d5\u05dc Signal -4.49 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.83, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 49.3, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.25</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.95 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.26</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.95 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>112.84</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 72.43, 35.8% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 112.84,
@@ -3680,7 +3680,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 250.10 -> 248.17 (-0.77%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3756,7 +3756,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 19.65 -> 21.38 (+8.80%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3770,7 +3770,7 @@
       "2_moving_averages": "close>18.90(MA10) & >20.01(MA20)=True, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-1.55 vs Signal=-1.77 (above=True), hist=0.21 rising=True",
       "4_rsi": "RSI=46.07 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=1.07, up>downVol=False, RVOL5d=0.85 (info only)",
+      "5_volume": "day up=True, RVOL=1.08, up>downVol=False, RVOL5d=0.86 (info only)",
       "6_volume_profile": "close=20.22 vs POC=23.28 (above=False)"
     },
     "he_values": {
@@ -3778,7 +3778,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 20.22 \u05de\u05e2\u05dc <bdi>MA10</bdi> (18.90)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (20.01)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 19.56, \u05d4\u05d9\u05d5\u05dd 18.90)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 23.88 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -1.55 \u05de\u05d5\u05dc Signal -1.77 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.21, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 46.1, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.07</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.85 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.08</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.86 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>23.28</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 20.22, 13.1% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 23.28,
@@ -3832,7 +3832,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 6.85 -> 7.66 (+11.90%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3908,7 +3908,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 61.25 -> 61.51 (+0.43%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -3984,7 +3984,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 480.90 -> 486.31 (+1.13%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": true,
@@ -4060,7 +4060,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 331.94 -> 337.77 (+1.76%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4074,7 +4074,7 @@
       "2_moving_averages": "close>339.74(MA10) & >345.47(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-4.50 vs Signal=-1.47 (above=False), hist=-3.03 rising=False",
       "4_rsi": "RSI=35.20 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.41, up>downVol=True, RVOL5d=1.14 (info only)",
+      "5_volume": "day up=True, RVOL=1.42, up>downVol=True, RVOL5d=1.14 (info only)",
       "6_volume_profile": "close=328.73 vs POC=332.94 (above=False)"
     },
     "he_values": {
@@ -4082,7 +4082,7 @@
       "2_moving_averages": "\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 328.73 \u05de\u05e2\u05dc <bdi>MA10</bdi> (339.74)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (345.47)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 343.99, \u05d4\u05d9\u05d5\u05dd 339.74)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 345.55 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -4.50 \u05de\u05d5\u05dc Signal -1.47 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05dc\u05d0)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 -3.03, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 35.2, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.41</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.14 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.42</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.14 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>332.94</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 328.73, 1.3% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 332.94,
@@ -4136,7 +4136,7 @@
     "mandatory_met": true,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 148.45 -> 145.95 (-1.68%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -4218,7 +4218,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 80.29 -> 80.33 (+0.05%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4294,7 +4294,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 90.90 -> 90.93 (+0.04%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4370,7 +4370,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 69.45 -> 69.65 (+0.29%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4446,7 +4446,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 260.82 -> 266.30 (+2.10%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4522,7 +4522,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 821.43 -> 843.98 (+2.75%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": true,
@@ -4604,7 +4604,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 89.88 -> 91.30 (+1.58%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4680,7 +4680,7 @@
     "mandatory_met": true,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 45.49 -> 45.97 (+1.04%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": false,
@@ -4756,7 +4756,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 49.53 -> 50.86 (+2.69%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4832,7 +4832,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 32.57 -> 34.53 (+6.02%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4908,7 +4908,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 60.27 -> 61.17 (+1.49%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -4984,7 +4984,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 101.72 -> 104.08 (+2.32%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5060,7 +5060,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 56.18 -> 56.70 (+0.92%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5136,7 +5136,7 @@
     "mandatory_met": true,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 385.40 -> 391.00 (+1.45%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -5218,7 +5218,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 48.95 -> 48.99 (+0.08%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5294,7 +5294,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 59.22 -> 59.86 (+1.08%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5370,7 +5370,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 198.38 -> 200.02 (+0.83%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5446,7 +5446,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 66.25 -> 63.67 (-3.89%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5522,7 +5522,7 @@
     "mandatory_met": true,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 86.26 -> 88.14 (+2.17%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -5604,7 +5604,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 2.97 -> 3.19 (+7.44%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5666,7 +5666,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 241.48 -> 253.09 (+4.81%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": true,
@@ -5728,7 +5728,7 @@
     "mandatory_met": false,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 170.20 -> 170.82 (+0.36%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": false,
       "2_moving_averages": false,
@@ -5790,7 +5790,7 @@
     "mandatory_met": true,
     "market_regime_ok": false,
     "BUY_TRIGGER": false,
-    "context": "  [today so far: open 797.82 -> 805.07 (+0.91%) | DELAYED]",
+    "context": "",
     "checks": {
       "1_price_structure": true,
       "2_moving_averages": true,
@@ -5804,7 +5804,7 @@
       "2_moving_averages": "close>742.05(MA10) & >709.69(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=2.83 vs Signal=-19.80 (above=True), hist=22.63 rising=True",
       "4_rsi": "RSI=60.25 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.23, up>downVol=True, RVOL5d=1.35 (info only)",
+      "5_volume": "day up=True, RVOL=1.27, up>downVol=True, RVOL5d=1.36 (info only)",
       "6_volume_profile": "close=859.81 vs POC=935.98 (above=False)"
     },
     "he_values": {
@@ -5812,7 +5812,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 859.81 \u05de\u05e2\u05dc <bdi>MA10</bdi> (742.05)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (709.69)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 723.95, \u05d4\u05d9\u05d5\u05dd 742.05)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 796.43 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD 2.83 \u05de\u05d5\u05dc Signal -19.80 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 22.63, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 60.2, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.23</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.35 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.27</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.36 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>935.98</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 859.81, 8.1% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 935.98,
