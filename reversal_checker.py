@@ -683,6 +683,35 @@ def rs_text(r):
             f"מובילות ממשיכות להוביל יותר מאשר מניות חלשות מתהפכות."), True
 
 
+def trigger_tier(r):
+    """'strong' = BUY_TRIGGER and RS >= 70, 'regular' = BUY_TRIGGER with RS < 70,
+    'unknown' = BUY_TRIGGER but no RS available, None = no trigger.
+    Added 2026-12-21 after backtest run #6: in the 2025-26 test period, triggers
+    with RS >= 70 beat SPY by +1.9% (median, 20 days, 54% beat SPY) while
+    triggers with RS < 70 lagged it by -1.4% (median, 41% beat SPY)."""
+    if not r.get("BUY_TRIGGER"):
+        return None
+    rs = r.get("rs")
+    if rs is None:
+        return "unknown"
+    return "strong" if rs >= RS_LEADER else "regular"
+
+
+TIER_HE = {
+    "strong": ("💪 טריגר חזק",
+               "<b>טריגר חזק</b> = כל תנאי ההיפוך עברו <b>וגם</b> RS של 70 ומעלה, כלומר מניה שכבר חזקה מרוב השוק. "
+               "בבדיקה ההיסטורית, בתקופת המבחן 2025–2026, עסקה טיפוסית כזו הכתה את SPY ב-1.9% אחרי 20 ימי מסחר, "
+               "ו-54% מהעסקאות הכו אותו. <b>זו הכניסה המומלצת.</b>"),
+    "regular": ("טריגר רגיל",
+                "<b>טריגר רגיל</b> = כל תנאי ההיפוך עברו, אבל RS מתחת ל-70, כלומר מניה חלשה ביחס לשוק שמנסה להתהפך. "
+                "בבדיקה ההיסטורית, בתקופת המבחן 2025–2026, עסקה טיפוסית כזו פיגרה אחרי SPY ב-1.4% אחרי 20 ימי מסחר, "
+                "ורק 41% הכו אותו. הרווח הגיע ממעט מקרים שזינקו. <b>לעיון, או בכמות קטנה בלבד.</b>"),
+    "unknown": ("טריגר (דרגה לא ידועה)",
+                "לא התקבל דירוג RS למניה הזו, ולכן אי אפשר לדעת אם זה טריגר חזק או רגיל. כדאי לבדוק ידנית "
+                "אם המניה חזקה מרוב השוק בשנה האחרונה."),
+}
+
+
 def gate_html(gate):
     if not gate:
         return ""
@@ -831,7 +860,9 @@ def render(r):
         mark = "PASS" if r["checks"][k] else "----"
         lines.append(f"  [{mark}] {label}\n         {r['detail'][k]}")
     if r["BUY_TRIGGER"]:
-        verdict = "BUY TRIGGER - reversal confirmed"
+        verdict = {"strong": "STRONG TRIGGER (RS >= 70) - reversal confirmed",
+                   "regular": "REGULAR TRIGGER (RS < 70) - reversal confirmed, weak vs market",
+                   }.get(trigger_tier(r), "BUY TRIGGER - reversal confirmed (RS unknown)")
     elif r.get("early_alert"):
         verdict = "EARLY ALERT - reversal starting, not yet confirmed"
     else:
@@ -895,13 +926,18 @@ def render_html(r):
     HE = build_he()
     buy = r["BUY_TRIGGER"]
     late = r.get("timing") == "late"
+    tier = trigger_tier(r)
+    tier_label = TIER_HE[tier][0] if tier else ""
     if buy and late:
         banner_bg = "#c76a00"
-        banner_txt = (f"טריגר כניסה, אבל מאוחר ({r['confirmed']}/6). לא לרדוף: "
+        banner_txt = (f"{tier_label}, אבל מאוחר ({r['confirmed']}/6). לא לרדוף: "
                       f"לחכות לתיקון אל {r['max_entry']} ומטה")
-    elif buy:
+    elif buy and tier == "strong":
         banner_bg = "#0a7d33"
-        banner_txt = f"טריגר כניסה בזמן: ההיפוך אושר ({r['confirmed']}/6)"
+        banner_txt = f"{tier_label} בזמן: ההיפוך אושר ({r['confirmed']}/6) והמניה מובילה"
+    elif buy:
+        banner_bg = "#5f7f2a"
+        banner_txt = f"{tier_label} בזמן: ההיפוך אושר ({r['confirmed']}/6), אבל המניה חלשה ביחס לשוק"
     elif r.get("early_alert"):
         banner_bg = "#1f4fb8"
         banner_txt = (f"התראה מוקדמת: ההיפוך מתחיל, עוד לא מאושר. "
@@ -911,6 +947,10 @@ def render_html(r):
         banner_txt = f"אין כניסה: להמתין לאישור ({r['confirmed']}/6 בלבד)"
 
     strips = ""
+    if tier:
+        colors = {"strong": ("#e8f5e9", "#c8e6c9", "#1a4d1a"),
+                  "regular": ("#fff7e6", "#f1e3c4", "#7a5900")}.get(tier, ("#f4f4f4", "#e2e2e2", "#444"))
+        strips += _strip(*colors, TIER_HE[tier][1])
     et = early_text(r)
     if et:
         strips += _strip("#e8efff", "#c5d4f7", "#16357a", f"🔵 <b>התראה מוקדמת:</b> {et}")
@@ -1006,7 +1046,8 @@ def build_html(results, mode_he, gate=None):
         <li><b>RVOL 5 ימים (לעיון בלבד):</b> מחזור 5 הימים האחרונים לעומת 50 הימים שלפניהם. לא משפיע על הבדיקה. מעל 1 עם מחזור יומי נמוך = כנראה רק יום שקט בתוך תנועה פעילה.</li>
         <li><b>מצב שוק כללי:</b> {regime_line}.</li>
         <li><b>מצב השוק (פתוח / זהירות / סגור):</b> סגור = SPY מתחת ל-MA200 ופחות מ-40% מהמניות מעל MA200. זהירות = SPY מתחת ל-MA50, או 5 ימי הפצה ויותר ב-25 ימים, או פחות מ-40% מהמניות מעל MA50. כרגע לתצוגה בלבד, לא חוסם טריגר.</li>
-        <li><b>RS:</b> דירוג 1 עד 99 של עוצמת המניה מול מניות S&P 500 ונאסד"ק 100 בשנה האחרונה, עם משקל כפול לשלושת החודשים האחרונים. 70 ומעלה = מניה מובילה. כרגע לתצוגה בלבד, עד שהבדיקה ההיסטורית תראה אם כדאי לסנן לפיו.</li>
+        <li><b>💪 טריגר חזק / טריגר רגיל:</b> טריגר חזק = כל תנאי ההיפוך עברו וגם RS של 70 ומעלה (מניה מובילה). טריגר רגיל = אותו דבר, אבל RS מתחת ל-70 (מניה חלשה ביחס לשוק). בתקופת המבחן 2025–2026, עסקה טיפוסית מסוג חזק הכתה את SPY ב-1.9% אחרי 20 ימי מסחר, ומסוג רגיל פיגרה אחריו ב-1.4%. העדיפות לטריגר החזק.</li>
+        <li><b>RS:</b> דירוג 1 עד 99 של עוצמת המניה מול מניות S&P 500 ונאסד"ק 100 בשנה האחרונה, עם משקל כפול לשלושת החודשים האחרונים. 70 ומעלה = מניה מובילה. קובע אם טריגר הוא חזק או רגיל, אבל לא מוחק אף טריגר.</li>
         <li><b>תזמון כניסה:</b> <b>בזמן</b> = עד {LATE_THRESHOLD_PCT:g}% מעל השפל של {LOW_LOOKBACK} הימים האחרונים. <b>מאוחרת</b> = יותר מזה: העצירה רחוקה יותר והסיכון גבוה יותר, וכדאי לשקול כניסה בתיקון או בכמות קטנה. בבדיקה על 5 שנים, טריגרים בזמן הצליחו ב-61% אחרי 20 יום, לעומת 56% לכל הטריגרים.</li>
         <li><b>🔵 התראה מוקדמת:</b> מזהה את תחילת ההיפוך לפני האישור המלא: ירידה חדה, תיקון של 10% עד 35% מהשיא, התכווצות תנודתיות, סגירה ראשונה מעל MA10 והיסטוגרמת MACD שעולה יומיים. בבדיקה: 62% הצלחה אחרי 20 יום, אבל העצירה נפגעה בכמחצית מהעסקאות. לכן כמות קטנה ועצירה במחיר שבכרטיס.</li>
         <li><b>📅 דוח כספי:</b> פס אדום אם הדוח בתוך {EARNINGS_WARN_DAYS} ימים, בתוך חלון העסקה. "משוער" = התאריך עוד לא אושר.</li>
@@ -1059,14 +1100,15 @@ def main():
 
     shown = [r for r in results if qualifies_for_email(r)]
     # order: on-time triggers, early alerts, late triggers, near-misses
+    # order: strong on-time, other on-time, early alerts, late triggers, near-misses
     def _rank(r):
         if r.get("BUY_TRIGGER") and r.get("timing") != "late":
-            return 0
+            return 0 if trigger_tier(r) == "strong" else 1
         if r.get("early_alert") and not r.get("BUY_TRIGGER"):
-            return 1
-        if r.get("BUY_TRIGGER"):
             return 2
-        return 3
+        if r.get("BUY_TRIGGER"):
+            return 3
+        return 4
     shown.sort(key=lambda r: (_rank(r), -r.get("confirmed", 0)))
 
     for r in shown:
@@ -1105,12 +1147,17 @@ def main():
 
     trigger = len(shown) > 0
     if not EMAIL_ONLY_ON_TRIGGER or trigger:
-        on_time = [r["ticker"] for r in shown if r.get("BUY_TRIGGER") and r.get("timing") == "on_time"]
+        strong = [r["ticker"] for r in shown if r.get("BUY_TRIGGER") and r.get("timing") == "on_time"
+                  and trigger_tier(r) == "strong"]
+        on_time = [r["ticker"] for r in shown if r.get("BUY_TRIGGER") and r.get("timing") == "on_time"
+                   and trigger_tier(r) != "strong"]
         late = [r["ticker"] for r in shown if r.get("BUY_TRIGGER") and r.get("timing") == "late"]
         early = [r["ticker"] for r in shown if r.get("early_alert") and not r.get("BUY_TRIGGER")]
         parts = []
+        if strong:
+            parts.append(f"💪 טריגר חזק: {','.join(strong)}")
         if on_time:
-            parts.append(f"TRIGGER בזמן: {','.join(on_time)}")
+            parts.append(f"טריגר רגיל: {','.join(on_time)}")
         if early:
             parts.append(f"התראה מוקדמת: {','.join(early)}")
         if late:
