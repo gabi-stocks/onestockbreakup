@@ -403,8 +403,12 @@ def reliability_label(row):
         tier = "אמינות בינונית"
     else:
         tier = "אמינות נמוכה"
-    detail = (f"ב-5 שנים אחורה: {n} עסקאות, הצלחה אחרי 20 יום {win20}%, "
+    detail = (f"בבדיקה ההיסטורית: {n} עסקאות, הצלחה אחרי 20 יום {win20}%, "
               f"תשואה ממוצעת {avg20}%.")
+    beat = row.get("beat_spy_20d_%")
+    exc = row.get("avg_excess_20d_%")
+    if beat is not None and exc is not None:
+        detail += f" מול SPY: הכתה אותו ב-{beat}% מהעסקאות, עודף ממוצע {exc}%."
     return (tier, detail)
 
 
@@ -641,6 +645,105 @@ def analyze(ticker, morning=False, market_ok=True):
 from mailer import send_email
 
 
+# ---------------- RS rating, market gate, signal log (phase 2, 2026-12-21) ----------
+RS_FILE = os.path.join(REPORT_DIR, "rs_ratings.json")
+GATE_FILE = os.path.join(REPORT_DIR, "market_gate.json")
+SIGNALS_FILE = os.path.join(REPORT_DIR, "signals.csv")
+RS_LEADER = 70
+GATE_HE = {"open": "פתוח", "caution": "זהירות", "closed": "סגור", "unknown": "לא ידוע"}
+
+
+def load_rs_and_gate():
+    """Reads the files written by rs_rating.py earlier in the same run.
+    Missing / unreadable files -> ({}, None); the report then just omits them.
+    Display only: RS and the gate do NOT change BUY_TRIGGER until the backtest
+    (backtest.py, variant IMPROVED+RS) shows they help."""
+    ratings, gate = {}, None
+    try:
+        with open(RS_FILE, encoding="utf-8") as f:
+            ratings = json.load(f).get("ratings", {})
+    except Exception as e:
+        print(f"RS ratings not available ({e})")
+    try:
+        with open(GATE_FILE, encoding="utf-8") as f:
+            gate = json.load(f)
+    except Exception as e:
+        print(f"Market gate not available ({e})")
+    return ratings, gate
+
+
+def rs_text(r):
+    rs = r.get("rs")
+    if rs is None:
+        return None, False
+    if rs >= RS_LEADER:
+        return (f"RS {rs}: המניה חזקה מ-{rs}% ממניות S&P 500 ונאסד\"ק 100 בשנה האחרונה "
+                f"(משקל כפול לשלושת החודשים האחרונים)."), False
+    return (f"RS {rs}: מתחת ל-{RS_LEADER}. המניה חלשה ביחס לשוק, ומחקרים מראים שמניות "
+            f"מובילות ממשיכות להוביל יותר מאשר מניות חלשות מתהפכות."), True
+
+
+def gate_html(gate):
+    if not gate:
+        return ""
+    state = gate.get("state", "unknown")
+    colors = {"open": ("#e8f5e9", "#1a7f37"), "caution": ("#fff7e6", "#7a5900"),
+              "closed": ("#fdecea", "#8a1c12")}.get(state, ("#f4f4f4", "#444"))
+    reasons = "; ".join(gate.get("reasons") or []) or "SPY מעל MA50 ו-MA200, רוב המניות מעל הממוצעים"
+    breadth = ""
+    if "pct_above_ma50" in gate:
+        breadth = (f"<div style='font-size:13px;margin-top:3px'>מעל MA50: {gate['pct_above_ma50']}% · "
+                   f"מעל MA200: {gate['pct_above_ma200']}% · ימי הפצה: {gate['distribution_days_25']}</div>")
+    return (f"<div style='background:{colors[0]};color:{colors[1]};border-radius:8px;padding:10px 12px;"
+            f"margin:0 0 12px;font-size:15px'><b>מצב השוק: {GATE_HE.get(state, state)}</b> · {reasons}"
+            f"{breadth}</div>")
+
+
+SIGNAL_FIELDS = ["date", "system", "ticker", "setup", "timing", "rs", "gate",
+                 "close", "earnings_in_window"]
+
+
+def log_signals(results, gate):
+    """Appends today's BUY_TRIGGER / early-alert signals to reports/signals.csv.
+    signal_tracker.py later measures each one against SPY (5/10/20/60 days).
+    One row per (date, ticker, setup) - re-runs on the same day don't duplicate."""
+    import csv
+    rows = []
+    for r in results:
+        if "error" in r:
+            continue
+        setup = "trigger" if r.get("BUY_TRIGGER") else ("early" if r.get("early_alert") else None)
+        if not setup:
+            continue
+        e = r.get("earnings")
+        rows.append({
+            "date": r["date"], "system": "reversal", "ticker": r["ticker"], "setup": setup,
+            "timing": r.get("timing", ""), "rs": r.get("rs", ""),
+            "gate": (gate or {}).get("state", ""), "close": r["close"],
+            "earnings_in_window": (e["days"] <= EARNINGS_WARN_DAYS) if e else "",
+        })
+    if not rows:
+        return 0
+    existing = set()
+    new_file = not os.path.exists(SIGNALS_FILE)
+    if not new_file:
+        with open(SIGNALS_FILE, encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                existing.add((row["date"], row["ticker"], row["setup"], row["system"]))
+    added = 0
+    with open(SIGNALS_FILE, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=SIGNAL_FIELDS)
+        if new_file:
+            w.writeheader()
+        for row in rows:
+            key = (row["date"], row["ticker"], row["setup"], row["system"])
+            if key not in existing:
+                w.writerow(row)
+                added += 1
+    print(f"Signal log: {added} new row(s) -> {SIGNALS_FILE}")
+    return added
+
+
 # ---------------- Reporting ----------------
 def timing_text(r):
     """(label, explanation) for the on-time / late tag, in plain Hebrew,
@@ -707,6 +810,9 @@ def render(r):
     lines = [f"## {r['ticker']}  ({r['date']})  close={r['close']}  RSI={r['rsi']}{r['context']}"]
     tier, rel_detail = reliability_label(r.get("reliability"))
     lines.append(f"  [אמינות היסטורית: {tier}] {rel_detail}")
+    rst, _weak = rs_text(r)
+    if rst:
+        lines.append(f"  [{rst}]")
     et = early_text(r)
     if et:
         lines.append(f"  [התראה מוקדמת 🔵] {et}")
@@ -819,6 +925,10 @@ def render_html(r):
         strips += _strip(*colors, f"{'⚠️' if warn else '📅'} {line}")
     tier, rel_detail = reliability_label(r.get("reliability"))
     strips += _strip("#eef2ff", "#dde3fb", "#333", f"📊 <b>אמינות היסטורית: {tier}.</b> {rel_detail}")
+    rst, weak = rs_text(r)
+    if rst:
+        colors = ("#fdecea", "#f5c2bd", "#8a1c12") if weak else ("#e8f5e9", "#c8e6c9", "#1a4d1a")
+        strips += _strip(*colors, f"💪 {rst}")
 
     # Material news only, Hebrew, no links
     if r.get("headlines"):
@@ -878,7 +988,7 @@ def render_html(r):
     """
 
 
-def build_html(results, mode_he):
+def build_html(results, mode_he, gate=None):
     body = "".join(render_html(r) for r in results)
     from zoneinfo import ZoneInfo
     _il = datetime.now(ZoneInfo("Asia/Jerusalem"))
@@ -895,6 +1005,8 @@ def build_html(results, mode_he):
         {params_legend}
         <li><b>RVOL 5 ימים (לעיון בלבד):</b> מחזור 5 הימים האחרונים לעומת 50 הימים שלפניהם. לא משפיע על הבדיקה. מעל 1 עם מחזור יומי נמוך = כנראה רק יום שקט בתוך תנועה פעילה.</li>
         <li><b>מצב שוק כללי:</b> {regime_line}.</li>
+        <li><b>מצב השוק (פתוח / זהירות / סגור):</b> סגור = SPY מתחת ל-MA200 ופחות מ-40% מהמניות מעל MA200. זהירות = SPY מתחת ל-MA50, או 5 ימי הפצה ויותר ב-25 ימים, או פחות מ-40% מהמניות מעל MA50. כרגע לתצוגה בלבד, לא חוסם טריגר.</li>
+        <li><b>RS:</b> דירוג 1 עד 99 של עוצמת המניה מול מניות S&P 500 ונאסד"ק 100 בשנה האחרונה, עם משקל כפול לשלושת החודשים האחרונים. 70 ומעלה = מניה מובילה. כרגע לתצוגה בלבד, עד שהבדיקה ההיסטורית תראה אם כדאי לסנן לפיו.</li>
         <li><b>תזמון כניסה:</b> <b>בזמן</b> = עד {LATE_THRESHOLD_PCT:g}% מעל השפל של {LOW_LOOKBACK} הימים האחרונים. <b>מאוחרת</b> = יותר מזה: העצירה רחוקה יותר והסיכון גבוה יותר, וכדאי לשקול כניסה בתיקון או בכמות קטנה. בבדיקה על 5 שנים, טריגרים בזמן הצליחו ב-61% אחרי 20 יום, לעומת 56% לכל הטריגרים.</li>
         <li><b>🔵 התראה מוקדמת:</b> מזהה את תחילת ההיפוך לפני האישור המלא: ירידה חדה, תיקון של 10% עד 35% מהשיא, התכווצות תנודתיות, סגירה ראשונה מעל MA10 והיסטוגרמת MACD שעולה יומיים. בבדיקה: 62% הצלחה אחרי 20 יום, אבל העצירה נפגעה בכמחצית מהעסקאות. לכן כמות קטנה ועצירה במחיר שבכרטיס.</li>
         <li><b>📅 דוח כספי:</b> פס אדום אם הדוח בתוך {EARNINGS_WARN_DAYS} ימים, בתוך חלון העסקה. "משוער" = התאריך עוד לא אושר.</li>
@@ -911,6 +1023,7 @@ def build_html(results, mode_he):
   <div style="max-width:600px;margin:0 auto">
     <div style="font-size:21px;font-weight:700;margin:4px 0 2px">דוח בודק היפוך מגמה</div>
     <div style="color:#666;margin:0 0 12px;font-size:14px">{stamp} · {mode_he}</div>
+    {gate_html(gate)}
     {body}
     {legend}
     <div style="color:#999;font-size:12px;margin:12px 0">כלי ניתוח אוטומטי. ✓ = הפרמטר תומך בהיפוך, ✗ = עדיין לא.</div>
@@ -936,10 +1049,13 @@ def main():
     if REQUIRE_MARKET_REGIME:
         print(f"Market regime (SPY > 200d MA): {market_ok}")
     reliability = load_reliability()
+    rs_ratings, gate = load_rs_and_gate()
     results = [analyze(t, morning=MORNING_MODE, market_ok=market_ok) for t in tickers]
     for r in results:
         if "error" not in r:
             r["reliability"] = reliability.get(r["ticker"])
+            if r["ticker"] in rs_ratings:
+                r["rs"] = rs_ratings[r["ticker"]]
 
     shown = [r for r in results if qualifies_for_email(r)]
     # order: on-time triggers, early alerts, late triggers, near-misses
@@ -981,7 +1097,9 @@ def main():
         json.dump(results, f, indent=2, default=str)  # full, unfiltered, for the record
 
     mode_he = "בוקר (עד סגירה מלאה אחרונה)" if MORNING_MODE else "סוף יום"
-    html = build_html(shown, mode_he)
+    html = build_html(shown, mode_he, gate)
+    if not MORNING_MODE:          # log only full-candle (scheduled after-close) runs
+        log_signals(shown, gate)
     with open(os.path.join(REPORT_DIR, "latest.html"), "w") as f:
         f.write(html)
 

@@ -52,6 +52,15 @@ Important caveats baked into the results, read before trusting them:
     so large splits/dividends could distort forward returns around their
     ex-dates for a given ticker.
 
+Added 2026-12-21 (phase 2):
+  - entry at the NEXT day's open (the signal is known only after the close),
+    round-trip cost COST_PCT subtracted in the "net" column
+  - every trade is also measured against SPY over the same days ("excess")
+  - a random-entry baseline (same stocks, same regime filter) to beat
+  - calibration / test split at SPLIT_DATE
+  - third variant IMPROVED_RS: IMPROVED + RS rating >= 70 on the signal day
+  - a day without a valid market-regime value never triggers (fail closed)
+
 Usage: python backtest.py
 Writes: reports/backtest_results.md, reports/backtest_results.json
 """
@@ -67,7 +76,7 @@ import yfinance as yf
 from reversal_checker import rsi, macd, pivots  # reuse the exact same indicator math
 
 TICKERS_FILE = "tickers.txt"
-HISTORY_PERIOD = "5y"           # need several years for a meaningful sample
+HISTORY_PERIOD = "6y"           # ~1y warmup + calibration years + 2025-26 test period
 HORIZONS = [5, 10, 20]          # forward-return windows, in trading days
 PIVOT_L, PIVOT_R = 3, 3
 WARMUP = 260                    # skip first ~1y so all indicators are valid
@@ -175,50 +184,95 @@ def evaluate_day(sub, params):
     return n_conf >= params["min_signals"] and mandatory
 
 
-def forward_return(close_series, i, horizon):
-    if i + horizon >= len(close_series):
+COST_PCT = 0.2                  # round-trip cost + slippage, in % of the position
+SPLIT_DATE = pd.Timestamp("2025-01-01")   # calibration period < SPLIT_DATE <= test period
+RS_MIN = 70
+
+
+def forward_return(df, i, horizon):
+    """Return in % from the NEXT day's open (the signal is only known after
+    today's close) to the close `horizon` trading days after the signal."""
+    if i + horizon >= len(df):
         return None
-    p0 = float(close_series.iloc[i])
-    p1 = float(close_series.iloc[i + horizon])
+    p0 = float(df["Open"].iloc[i + 1])
+    p1 = float(df["Close"].iloc[i + horizon])
+    if p0 <= 0:
+        return None
     return (p1 / p0 - 1) * 100
 
 
-def run_variant(df, regime_by_date, params, cooldown_days=None):
+def spy_forward(spy, date_entry, date_exit):
+    """SPY return in % over the same calendar window (entry open -> exit close)."""
+    try:
+        p0 = float(spy["Open"].loc[date_entry])
+        p1 = float(spy["Close"].loc[date_exit])
+        return (p1 / p0 - 1) * 100
+    except Exception:
+        return None
+
+
+def trade_row(df, spy, i):
+    row = {"date": str(df.index[i].date()), "close": float(df["Close"].iloc[i])}
+    for h in HORIZONS:
+        fwd = forward_return(df, i, h)
+        row[f"fwd_{h}d_%"] = fwd
+        if fwd is None or spy is None:
+            row[f"excess_{h}d_%"] = None
+            continue
+        s = spy_forward(spy, df.index[i + 1], df.index[i + h])
+        row[f"excess_{h}d_%"] = None if s is None else fwd - s
+    return row
+
+
+def run_variant(df, regime_by_date, params, spy=None, rs_by_date=None, cooldown_days=None):
     """Walk forward and record BUY_TRIGGER days.
 
     IMPORTANT: a signal that stays True for several consecutive days (very
     common -- the same reversal move keeps re-qualifying) is NOT several
-    independent trades. Counting each day separately inflates n_triggers
-    and biases winrate/avg-return toward whatever regime happened to be
-    trending at the time. To get an honest, independence-respecting count:
-    after a trigger fires, we go into a cooldown of `cooldown_days` (default:
-    the longest forward-return horizon) during which new triggers are not
-    recorded, so no two recorded trades have overlapping forward-return
-    windows. `n_raw_signal_days` is kept alongside for transparency, showing
-    how much de-duplication happened.
+    independent trades. After a trigger fires, a cooldown of `cooldown_days`
+    (default: the longest horizon) blocks new trades, so no two recorded
+    trades have overlapping forward-return windows.
+
+    Regime: a day with NO valid regime value (e.g. SPY data missing) never
+    triggers - the same "fail closed" rule the live checker uses.
+    RS: with params["min_rs"], a trigger needs RS >= min_rs on that day.
     """
     if cooldown_days is None:
         cooldown_days = max(HORIZONS)
     triggers = []
     raw_signal_days = 0
-    close_series = df["Close"]
     next_eligible_i = WARMUP
     for i in range(WARMUP, len(df) - 1):
+        date = df.index[i]
         if params.get("require_market_regime"):
-            date = df.index[i]
-            if not bool(regime_by_date.get(date, True)):
+            if not bool(regime_by_date.get(date, False)):
+                continue
+        if params.get("min_rs"):
+            rs = None if rs_by_date is None else rs_by_date.get(date)
+            if rs is None or pd.isna(rs) or rs < params["min_rs"]:
                 continue
         sub = df.iloc[:i + 1]
         if evaluate_day(sub, params):
             raw_signal_days += 1
             if i < next_eligible_i:
                 continue  # still in cooldown from a previous independent trade
-            row = {"date": str(df.index[i].date()), "close": float(close_series.iloc[i])}
-            for h in HORIZONS:
-                row[f"fwd_{h}d_%"] = forward_return(close_series, i, h)
-            triggers.append(row)
+            triggers.append(trade_row(df, spy, i))
             next_eligible_i = i + cooldown_days + 1
     return triggers, raw_signal_days
+
+
+def baseline_rows(df, regime_by_date, spy, params):
+    """'Random entry' baseline: EVERY eligible day of the same stock, under the
+    same regime filter, treated as an entry. Its average is what buying on
+    a random day would have earned - a signal is only useful if it beats this."""
+    rows = []
+    step = 5      # every 5th day is enough and keeps it fast
+    for i in range(WARMUP, len(df) - 1, step):
+        date = df.index[i]
+        if params.get("require_market_regime") and not bool(regime_by_date.get(date, False)):
+            continue
+        rows.append(trade_row(df, spy, i))
+    return rows
 
 
 BASELINE_PARAMS = {
@@ -239,6 +293,17 @@ IMPROVED_PARAMS = {
     "require_market_regime": True,
 }
 
+# IMPROVED + only stocks that are already relative-strength leaders.
+# Tests the main idea from the Dec 2026 review: "buy strength, not weakness".
+IMPROVED_RS_PARAMS = dict(IMPROVED_PARAMS, min_rs=RS_MIN)
+
+VARIANTS = (("BASELINE", BASELINE_PARAMS), ("IMPROVED", IMPROVED_PARAMS),
+            ("IMPROVED_RS", IMPROVED_RS_PARAMS))
+
+
+def _r(x, n=2):
+    return None if x is None else round(float(x), n)
+
 
 def pooled_stats(triggers):
     if not triggers:
@@ -246,12 +311,82 @@ def pooled_stats(triggers):
     out = {"n_triggers": len(triggers)}
     for h in HORIZONS:
         vals = [t[f"fwd_{h}d_%"] for t in triggers if t[f"fwd_{h}d_%"] is not None]
+        exc = [t[f"excess_{h}d_%"] for t in triggers if t.get(f"excess_{h}d_%") is not None]
         if vals:
-            out[f"avg_fwd_{h}d_%"] = round(float(np.mean(vals)), 2)
-            out[f"median_fwd_{h}d_%"] = round(float(np.median(vals)), 2)
-            out[f"winrate_{h}d_%"] = round(100 * float(np.mean([v > 0 for v in vals])), 1)
+            out[f"avg_fwd_{h}d_%"] = _r(np.mean(vals))
+            out[f"median_fwd_{h}d_%"] = _r(np.median(vals))
+            out[f"winrate_{h}d_%"] = _r(100 * np.mean([v > 0 for v in vals]), 1)
+            out[f"avg_net_{h}d_%"] = _r(np.mean(vals) - COST_PCT)
         else:
             out[f"avg_fwd_{h}d_%"] = out[f"median_fwd_{h}d_%"] = out[f"winrate_{h}d_%"] = None
+            out[f"avg_net_{h}d_%"] = None
+        if exc:
+            out[f"avg_excess_{h}d_%"] = _r(np.mean(exc))
+            out[f"median_excess_{h}d_%"] = _r(np.median(exc))
+            out[f"beat_spy_{h}d_%"] = _r(100 * np.mean([v > 0 for v in exc]), 1)
+        else:
+            out[f"avg_excess_{h}d_%"] = out[f"median_excess_{h}d_%"] = out[f"beat_spy_{h}d_%"] = None
+    return out
+
+
+def split_periods(rows):
+    cal = [t for t in rows if pd.Timestamp(t["date"]) < SPLIT_DATE]
+    test = [t for t in rows if pd.Timestamp(t["date"]) >= SPLIT_DATE]
+    return cal, test
+
+
+def load_rs_history(tickers):
+    """RS rating per date for every ticker, relative to S&P 500 + Nasdaq-100.
+    Returns DataFrame (dates x tickers) or None if the universe can't be fetched."""
+    try:
+        import market_data as md
+        universe = md.get_universe()
+        hist = md.bulk_history(universe + list(tickers), period="6y")
+        uni = [t for t in universe if t in hist["Close"].columns]
+        return md.rs_rating(hist["Close"], universe=uni)
+    except Exception as e:
+        print(f"WARNING: RS history unavailable ({e}); IMPROVED_RS variant will have no trades.")
+        return None
+
+
+def pct(v):
+    return "-" if v is None else f"{v}%"
+
+
+def he_summary(agg, base, split):
+    """Hebrew summary table at the top of the report (20-day horizon)."""
+    h = 20
+    names = {"BASELINE": "בסיס", "IMPROVED": "משופרת (בשימוש)", "IMPROVED_RS": "משופרת + RS 70 ומעלה",
+             "RANDOM": "כניסה אקראית (דגימה כל 5 ימי מסחר)"}
+
+    def line(label, st):
+        if not st or not st.get("n_triggers"):
+            return f"| {names[label]} | 0 | - | - | - | - |"
+        return (f"| {names[label]} | {st['n_triggers']} | {pct(st.get(f'winrate_{h}d_%'))} | "
+                f"{pct(st.get(f'avg_net_{h}d_%'))} | {pct(st.get(f'avg_excess_{h}d_%'))} | "
+                f"{pct(st.get(f'beat_spy_{h}d_%'))} |")
+
+    out = ["# סיכום: בדיקה היסטורית של בודק ההיפוך\n",
+           f"אופק: {h} ימי מסחר. כניסה בפתיחה של היום שאחרי האות. עלות {COST_PCT}% לעסקה. "
+           f"\"עודף\" = התשואה פחות SPY באותם ימים.\n",
+           "| גרסה | עסקאות | הצלחה | תשואה נטו ממוצעת | עודף על SPY | הכתה את SPY |",
+           "|---|---|---|---|---|---|"]
+    for label, _ in VARIANTS:
+        out.append(line(label, agg.get(label)))
+    out.append(line("RANDOM", base))
+    out.append(f"\n## הפרדה בזמן: כיול (עד {SPLIT_DATE:%d.%m.%Y}) מול מבחן (מ-{SPLIT_DATE:%d.%m.%Y})\n")
+    out.append("| גרסה | עסקאות בכיול | עודף בכיול | עסקאות במבחן | עודף במבחן | הכתה את SPY במבחן |")
+    out.append("|---|---|---|---|---|---|")
+    for label, _ in VARIANTS + (("RANDOM", None),):
+        c, t = split.get(label, ({}, {}))
+        out.append(f"| {names[label]} | {c.get('n_triggers', 0)} | {pct(c.get(f'avg_excess_{h}d_%'))} | "
+                   f"{t.get('n_triggers', 0)} | {pct(t.get(f'avg_excess_{h}d_%'))} | "
+                   f"{pct(t.get(f'beat_spy_{h}d_%'))} |")
+    out.append("\n**איך לקרוא:** גרסה שווה משהו רק אם העודף שלה על SPY חיובי, גבוה מזה של הכניסה האקראית, "
+               "ונשאר חיובי גם בתקופת המבחן. הפרמטרים כוילו על נתונים שכוללים את 2025, ולכן גם תקופת "
+               "המבחן לא נקייה לגמרי. מכאן ואילך לא לכוונן פרמטרים לפי תקופת המבחן. "
+               "רשימת המניות נבחרה ידנית והיקום של דירוג RS הוא מרכיבי המדדים של היום, "
+               "ושני אלה מייפים את התוצאות. פחות מ-30 עסקאות = לא מובהק.\n")
     return out
 
 
@@ -259,29 +394,35 @@ def main():
     tickers = load_tickers()
 
     try:
-        spy = yf.Ticker("SPY").history(period=HISTORY_PERIOD, auto_adjust=False).dropna()
+        spy = yf.Ticker("SPY").history(period="6y", auto_adjust=False).dropna()
+        spy.index = spy.index.tz_localize(None) if spy.index.tz is not None else spy.index
         spy_regime_series = (spy["Close"] > spy["Close"].rolling(200).mean())
+        spy_regime_series[spy["Close"].rolling(200).mean().isna()] = False
     except Exception as e:
-        print(f"WARNING: could not fetch SPY for market-regime filter ({e}); "
-              f"IMPROVED variant will treat regime as always-on.")
-        spy_regime_series = pd.Series(dtype=bool)
+        print(f"WARNING: could not fetch SPY ({e}); regime-filtered variants and "
+              f"excess returns will be empty (fail closed).")
+        spy, spy_regime_series = None, pd.Series(dtype=bool)
 
-    detail_lines = ["# Backtest results — reversal checklist (BASELINE vs IMPROVED)\n"]
+    rs_hist = load_rs_history(tickers)
+    if rs_hist is not None:
+        rs_hist.index = pd.to_datetime(rs_hist.index)
+        rs_hist.index = rs_hist.index.tz_localize(None) if rs_hist.index.tz is not None else rs_hist.index
+
+    detail_lines = ["\n# Detail (English)\n"]
     detail_lines.append(
         f"Generated {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC. "
-        f"History: {HISTORY_PERIOD}, warmup {WARMUP}d, horizons {HORIZONS}d.\n"
-    )
-    detail_lines.append(
-        "Signal-only backtest: no position sizing, stops, or costs. "
-        "Small n_triggers = not statistically meaningful, read literally.\n"
+        f"History: {HISTORY_PERIOD}, warmup {WARMUP}d, horizons {HORIZONS}d. "
+        f"Entry = next day's open, cost {COST_PCT}%, excess = vs SPY same window.\n"
     )
 
-    pooled_by_variant = {"BASELINE": [], "IMPROVED": []}
+    pooled_by_variant = {label: [] for label, _ in VARIANTS}
+    random_rows = []
     per_ticker_json = []
 
     for ticker in tickers:
         try:
             df = yf.Ticker(ticker).history(period=HISTORY_PERIOD, auto_adjust=False).dropna()
+            df.index = df.index.tz_localize(None) if df.index.tz is not None else df.index
         except Exception as e:
             detail_lines.append(f"\n## {ticker}\nSKIPPED — data fetch failed: {e}\n")
             continue
@@ -289,55 +430,55 @@ def main():
             detail_lines.append(f"\n## {ticker}\nSKIPPED — not enough history ({len(df)} rows)\n")
             continue
 
-        regime_by_date = spy_regime_series.reindex(df.index).ffill().fillna(False) \
-            if len(spy_regime_series) else pd.Series(True, index=df.index)
+        regime_by_date = (spy_regime_series.reindex(df.index).ffill().fillna(False)
+                          if len(spy_regime_series) else pd.Series(False, index=df.index))
+        rs_by_date = (rs_hist[ticker].reindex(df.index).ffill()
+                      if rs_hist is not None and ticker in rs_hist.columns else None)
+
+        random_rows += baseline_rows(df, regime_by_date, spy, IMPROVED_PARAMS)
 
         detail_lines.append(f"\n## {ticker}")
-        for label, params in (("BASELINE", BASELINE_PARAMS), ("IMPROVED", IMPROVED_PARAMS)):
-            triggers, raw_days = run_variant(df, regime_by_date, params)
+        for label, params in VARIANTS:
+            triggers, raw_days = run_variant(df, regime_by_date, params, spy=spy, rs_by_date=rs_by_date)
+            for t in triggers:
+                t["ticker"] = ticker
             pooled_by_variant[label] += triggers
             stats = pooled_stats(triggers)
             stats["n_raw_signal_days"] = raw_days
             per_ticker_json.append({"ticker": ticker, "variant": label, **stats})
             if stats["n_triggers"] == 0:
-                detail_lines.append(f"  {label}: 0 independent trades ({raw_days} raw signal-days) in sample period")
+                detail_lines.append(f"  {label}: 0 independent trades ({raw_days} raw signal-days)")
                 continue
-            parts = [f"{label}: {stats['n_triggers']} independent trades (from {raw_days} raw signal-days)"]
+            parts = [f"{label}: {stats['n_triggers']} trades (from {raw_days} raw signal-days)"]
             for h in HORIZONS:
-                parts.append(f"{h}d avg={stats[f'avg_fwd_{h}d_%']}% winrate={stats[f'winrate_{h}d_%']}%")
+                parts.append(f"{h}d avg={stats[f'avg_fwd_{h}d_%']}% win={stats[f'winrate_{h}d_%']}% "
+                             f"excess={stats[f'avg_excess_{h}d_%']}%")
             detail_lines.append(" | ".join(parts))
 
-    detail_lines.append("\n## Aggregate (all tickers' trades pooled together)")
-    aggregate_json = {}
-    for label in ("BASELINE", "IMPROVED"):
-        stats = pooled_stats(pooled_by_variant[label])
-        aggregate_json[label] = stats
-        if stats["n_triggers"] == 0:
-            detail_lines.append(f"{label}: 0 triggers total")
-            continue
-        parts = [f"{label}: {stats['n_triggers']} total triggers"]
-        for h in HORIZONS:
-            parts.append(f"{h}d avg={stats[f'avg_fwd_{h}d_%']}% median={stats[f'median_fwd_{h}d_%']}% "
-                         f"winrate={stats[f'winrate_{h}d_%']}%")
-        detail_lines.append(" | ".join(parts))
+    aggregate_json, split_json = {}, {}
+    for label, _ in VARIANTS:
+        aggregate_json[label] = pooled_stats(pooled_by_variant[label])
+        cal, test = split_periods(pooled_by_variant[label])
+        split_json[label] = (pooled_stats(cal), pooled_stats(test))
+    random_stats = pooled_stats(random_rows)
+    rc_, rt_ = split_periods(random_rows)
+    split_json["RANDOM"] = (pooled_stats(rc_), pooled_stats(rt_))
 
-    detail_lines.append(
-        "\nHow to read this: n_triggers = independent trades (overlapping signal-days on the "
-        "same move are collapsed into one, see n_raw_signal_days in the JSON for the raw count). "
-        "Compare BASELINE vs IMPROVED n_triggers and winrate/avg return at each horizon. More "
-        "trades with similar or better winrate/avg return = the change helped. Fewer trades with "
-        "much better winrate can also be a legitimate improvement (higher-quality, rarer signals) "
-        "— that's a judgment call, not something the numbers alone decide."
-    )
+    lines = he_summary(aggregate_json, random_stats, split_json) + detail_lines
 
     os.makedirs("reports", exist_ok=True)
-    text = "\n".join(detail_lines)
+    text = "\n".join(lines)
     with open("reports/backtest_results.md", "w", encoding="utf-8") as f:
         f.write(text)
     with open("reports/backtest_results.json", "w", encoding="utf-8") as f:
         json.dump({"per_ticker": per_ticker_json, "aggregate": aggregate_json,
-                    "baseline_params": BASELINE_PARAMS, "improved_params": IMPROVED_PARAMS},
-                   f, indent=2, default=str)
+                   "random_baseline": random_stats,
+                   "split": {k: {"calibration": v[0], "test": v[1]} for k, v in split_json.items()},
+                   "split_date": str(SPLIT_DATE.date()), "cost_pct": COST_PCT,
+                   "trades": {k: v for k, v in pooled_by_variant.items()},
+                   "baseline_params": BASELINE_PARAMS, "improved_params": IMPROVED_PARAMS,
+                   "improved_rs_params": IMPROVED_RS_PARAMS},
+                  f, indent=1, default=str)
     print(text)
 
 

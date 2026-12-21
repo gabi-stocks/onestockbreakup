@@ -26,7 +26,14 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install yfinance pandas numpy
+        run: pip install yfinance pandas numpy lxml requests
+
+      # RS ratings + one market-state verdict, read by the checker below and by
+      # other scanners. A failure here never blocks the checker (it then just
+      # shows no RS / market state in the email).
+      - name: RS ratings and market gate
+        continue-on-error: true
+        run: python rs_rating.py
 
       - name: Run reversal checker
         env:
