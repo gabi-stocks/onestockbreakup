@@ -34,9 +34,8 @@ Analysis tooling, not investment advice.
 import os
 import re
 import json
-import smtplib
-from email.mime.text import MIMEText
-from email.mime.multipart import MIMEMultipart
+import sys
+import time
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -336,19 +335,28 @@ def fetch_next_earnings(ticker):
 
 def fetch_market_regime():
     """True if SPY is above its 200d MA (the 'IMPROVED' backtest variant's
-    market-regime filter). Falls back to True (i.e. don't block) if the SPY
-    fetch fails, so a network hiccup on the index never crashes the whole run."""
+    market-regime filter), False if below.
+    Returns None when the regime can't be determined (SPY fetch failed twice
+    or too little data). None BLOCKS the buy trigger ("fail closed"), exactly
+    like the backtest, where a day without a valid regime never triggers.
+    The email then says "market state unknown" instead of a fake pass."""
     if not REQUIRE_MARKET_REGIME:
         return True
-    try:
-        spy = yf.Ticker("SPY").history(period="1y", auto_adjust=False).dropna()
-        if len(spy) < 200:
-            return True
-        ma200 = spy["Close"].rolling(200).mean()
-        return bool(spy["Close"].iloc[-1] > ma200.iloc[-1])
-    except Exception as e:
-        print(f"WARNING: market regime check failed ({e}); not gating on it this run.")
-        return True
+    last_err = None
+    for attempt in (1, 2):
+        try:
+            spy = yf.Ticker("SPY").history(period="2y", auto_adjust=False).dropna()
+            if len(spy) < 200:
+                last_err = f"only {len(spy)} SPY rows"
+            else:
+                ma200 = spy["Close"].rolling(200).mean()
+                return bool(spy["Close"].iloc[-1] > ma200.iloc[-1])
+        except Exception as e:
+            last_err = e
+        if attempt == 1:
+            time.sleep(5)
+    print(f"WARNING: market regime unknown ({last_err}); buy triggers are blocked this run.")
+    return None
 
 
 BACKTEST_RESULTS_FILE = os.path.join(REPORT_DIR, "backtest_results.json")
@@ -571,7 +579,7 @@ def analyze(ticker, morning=False, market_ok=True):
 
     n_conf = sum(checks.values())
     mandatory = checks["1_price_structure"] and checks["5_volume"]
-    buy = n_conf >= MIN_SIGNALS and mandatory and market_ok
+    buy = bool(n_conf >= MIN_SIGNALS and mandatory and market_ok is True)
 
     # Entry timing: how far price already ran from its recent low
     low20 = float(low.tail(LOW_LOOKBACK).min())
@@ -628,27 +636,9 @@ def analyze(ticker, morning=False, market_ok=True):
 
 
 # ---------------- Email ----------------
-def send_email(subject, text_body, html_body=None):
-    user = os.environ.get("GMAIL_USER")
-    pw = os.environ.get("GMAIL_APP_PASSWORD")
-    to = os.environ.get("MAIL_TO", user)
-    if not (user and pw):
-        print("Email skipped: GMAIL_USER / GMAIL_APP_PASSWORD not set.")
-        return
-    if html_body:
-        msg = MIMEMultipart("alternative")
-        msg.attach(MIMEText(text_body, "plain", "utf-8"))   # fallback
-        msg.attach(MIMEText(html_body, "html", "utf-8"))     # preferred
-    else:
-        msg = MIMEText(text_body, "plain", "utf-8")
-    msg["Subject"], msg["From"], msg["To"] = subject, user, to
-    try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
-            s.login(user, pw)
-            s.sendmail(user, [a.strip() for a in to.split(",")], msg.as_string())
-        print(f"Email sent to {to}")
-    except Exception as e:
-        print(f"Email FAILED: {e}")
+# send_email() lives in mailer.py (Gmail SMTP, reads the GitHub secrets).
+# It returns True on success / skipped, False when sending failed.
+from mailer import send_email
 
 
 # ---------------- Reporting ----------------
@@ -741,8 +731,10 @@ def render(r):
     else:
         verdict = "NO ENTRY - wait for confirmation"
     lines.append(f"  >> {r['confirmed']}/6 confirmed | mandatory(structure+volume)={r['mandatory_met']}")
-    if not r.get("market_regime_ok", True) and r["mandatory_met"] and r["confirmed"] >= MIN_SIGNALS:
-        lines.append("  >> (would have triggered, but blocked: SPY below its 200d MA)")
+    if r.get("market_regime_ok", True) is not True and r["mandatory_met"] and r["confirmed"] >= MIN_SIGNALS:
+        why = ("market state unknown (SPY data unavailable)" if r.get("market_regime_ok") is None
+               else "SPY below its 200d MA")
+        lines.append(f"  >> (would have triggered, but blocked: {why})")
     lines.append(f"  >> {verdict}\n")
     return "\n".join(lines)
 
@@ -845,9 +837,12 @@ def render_html(r):
         strips += _strip("#f0f9f0", "#dceedc", "#1a4d1a", f"📰 <b>חדשות מהותיות</b>{items}")
 
     # closest-to-passing hint
-    blocked_by_regime = (not r.get("market_regime_ok", True)) and r["mandatory_met"] and r["confirmed"] >= MIN_SIGNALS
+    blocked_by_regime = (r.get("market_regime_ok", True) is not True) and r["mandatory_met"] and r["confirmed"] >= MIN_SIGNALS
     if buy:
         hint = "<b>כל הפרמטרים תומכים בהיפוך.</b>"
+    elif blocked_by_regime and r.get("market_regime_ok") is None:
+        hint = ("⚠️ <b>כל הפרמטרים עברו, אבל מצב השוק הכללי לא ידוע</b> (נתוני SPY לא התקבלו), "
+                "ולכן הטריגר נחסם. כדאי לבדוק ידנית אם SPY מעל MA200 יום.")
     elif blocked_by_regime:
         hint = "⚠️ <b>כל הפרמטרים עברו, אבל השוק הכללי חלש</b> (מדד SPY מתחת לMA200 יום), ולכן הטריגר נחסם."
     elif r.get("closest"):
@@ -1003,7 +998,11 @@ def main():
         if late:
             parts.append(f"מאוחר (לא לרדוף): {','.join(late)}")
         tag = " | ".join(parts) if parts else ("close" if shown else "no matches")
-        send_email(f"[Reversal] {tag} {stamp} - {','.join(tickers)}", text, html_body=html)
+        ok = send_email(f"[Reversal] {tag} {stamp} - {','.join(tickers)}", text, html_body=html)
+        if not ok:
+            # Reports are already written; fail the run so GitHub marks it red
+            # and notifies, instead of a silent "success" with no email.
+            sys.exit(1)
 
 
 if __name__ == "__main__":
