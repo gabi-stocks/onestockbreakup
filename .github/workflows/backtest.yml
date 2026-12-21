@@ -16,7 +16,7 @@ jobs:
           python-version: '3.11'
 
       - name: Install dependencies
-        run: pip install yfinance pandas numpy
+        run: pip install yfinance pandas numpy lxml requests
 
       - name: Run backtest (baseline vs improved)
         run: python backtest.py
