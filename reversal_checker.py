@@ -66,7 +66,10 @@ RVOL_THRESHOLD = float(os.environ.get("RVOL_THRESHOLD", "1.5"))
 RVOL_SOFT_FLOOR = float(os.environ.get("RVOL_SOFT_FLOOR", "1.1"))
 _poc_window_env = os.environ.get("POC_WINDOW", "120")
 POC_WINDOW = int(_poc_window_env) if _poc_window_env.strip() else None
-REQUIRE_MARKET_REGIME = os.environ.get("REQUIRE_MARKET_REGIME", "true").lower() == "true"
+# 2026-12-22 (Gabi): SPY vs its 200d MA no longer BLOCKS triggers by default.
+# It is shown as information instead (how far SPY is above/below the MA, or
+# "no SPY data"). Set REQUIRE_MARKET_REGIME=true to restore the old blocking.
+REQUIRE_MARKET_REGIME = os.environ.get("REQUIRE_MARKET_REGIME", "false").lower() == "true"
 
 # --- Entry timing tag: "on time" vs "late" (added 2026-10-18) ---
 # backtest_early.py (branch early-backtest, 5y, 70 tickers) showed the trigger
@@ -333,15 +336,12 @@ def fetch_next_earnings(ticker):
             "estimated": len(dates) > 1}
 
 
-def fetch_market_regime():
-    """True if SPY is above its 200d MA (the 'IMPROVED' backtest variant's
-    market-regime filter), False if below.
-    Returns None when the regime can't be determined (SPY fetch failed twice
-    or too little data). None BLOCKS the buy trigger ("fail closed"), exactly
-    like the backtest, where a day without a valid regime never triggers.
-    The email then says "market state unknown" instead of a fake pass."""
-    if not REQUIRE_MARKET_REGIME:
-        return True
+def fetch_spy_status():
+    """SPY (ETF tracking the S&P 500) vs its 200-day MA, for display.
+    Returns {"ok": True/False/None, "close", "ma200", "gap_pct", "date", "error"}.
+    ok=None means the SPY data couldn't be fetched -- shown as "no SPY data".
+    Only blocks triggers when REQUIRE_MARKET_REGIME=true (then None blocks too,
+    "fail closed", like the backtest)."""
     last_err = None
     for attempt in (1, 2):
         try:
@@ -349,14 +349,32 @@ def fetch_market_regime():
             if len(spy) < 200:
                 last_err = f"only {len(spy)} SPY rows"
             else:
-                ma200 = spy["Close"].rolling(200).mean()
-                return bool(spy["Close"].iloc[-1] > ma200.iloc[-1])
+                close = float(spy["Close"].iloc[-1])
+                ma200 = float(spy["Close"].rolling(200).mean().iloc[-1])
+                return {"ok": close > ma200, "close": round(close, 2), "ma200": round(ma200, 2),
+                        "gap_pct": round((close / ma200 - 1) * 100, 2),
+                        "date": spy.index[-1].strftime("%Y-%m-%d"), "error": None}
         except Exception as e:
             last_err = e
         if attempt == 1:
             time.sleep(5)
-    print(f"WARNING: market regime unknown ({last_err}); buy triggers are blocked this run.")
-    return None
+    print(f"WARNING: SPY data unavailable ({last_err}).")
+    return {"ok": None, "close": None, "ma200": None, "gap_pct": None, "date": None,
+            "error": str(last_err)}
+
+
+def spy_text_he(spy):
+    """One Hebrew line: where SPY stands vs its 200d MA, or that there is no data."""
+    if not spy or spy.get("ok") is None:
+        return "אין נתון SPY (הנתונים לא התקבלו), ולכן לא ידוע אם הוא מעל או מתחת לממוצע 200."
+    side = "מעל" if spy["ok"] else "מתחת ל"
+    return (f"SPY {side}ממוצע 200 ב-{abs(spy['gap_pct']):.2f}% "
+            f"(סגירה {spy['close']:.2f} מול ממוצע {spy['ma200']:.2f}, {spy['date']}).")
+
+
+SPY_EXPLAIN_HE = ("SPY היא תעודת הסל הגדולה בעולם שעוקבת אחרי מדד S&P 500, ומשמשת מדד לשוק האמריקאי כולו. "
+                  "ממוצע 200 יום שלה הוא קו מקובל בין שוק בריא (מעליו) לשוק חלש (מתחתיו). "
+                  "כשהיא מתחת לממוצע, גם מניה עם טריגר טוב נוטה להיגרר עם השוק, ולכן כדאי זהירות יתרה.")
 
 
 BACKTEST_RESULTS_FILE = os.path.join(REPORT_DIR, "backtest_results.json")
@@ -583,7 +601,7 @@ def analyze(ticker, morning=False, market_ok=True):
 
     n_conf = sum(checks.values())
     mandatory = checks["1_price_structure"] and checks["5_volume"]
-    buy = bool(n_conf >= MIN_SIGNALS and mandatory and market_ok is True)
+    buy = bool(n_conf >= MIN_SIGNALS and mandatory and (market_ok is True or not REQUIRE_MARKET_REGIME))
 
     # Entry timing: how far price already ran from its recent low
     low20 = float(low.tail(LOW_LOOKBACK).min())
@@ -871,7 +889,13 @@ def render(r):
     if r.get("market_regime_ok", True) is not True and r["mandatory_met"] and r["confirmed"] >= MIN_SIGNALS:
         why = ("market state unknown (SPY data unavailable)" if r.get("market_regime_ok") is None
                else "SPY below its 200d MA")
-        lines.append(f"  >> (would have triggered, but blocked: {why})")
+        if REQUIRE_MARKET_REGIME:
+            lines.append(f"  >> (would have triggered, but blocked: {why})")
+        else:
+            spy = r.get("spy") or {}
+            if spy.get("ok") is False:
+                why = f"SPY {abs(spy['gap_pct']):.2f}% below its 200d MA"
+            lines.append(f"  >> (note, not blocking: {why})")
     lines.append(f"  >> {verdict}\n")
     return "\n".join(lines)
 
@@ -987,8 +1011,15 @@ def render_html(r):
         strips += _strip("#f0f9f0", "#dceedc", "#1a4d1a", f"📰 <b>חדשות מהותיות</b>{items}")
 
     # closest-to-passing hint
-    blocked_by_regime = (r.get("market_regime_ok", True) is not True) and r["mandatory_met"] and r["confirmed"] >= MIN_SIGNALS
-    if buy:
+    blocked_by_regime = (REQUIRE_MARKET_REGIME and (r.get("market_regime_ok", True) is not True)
+                         and r["mandatory_met"] and r["confirmed"] >= MIN_SIGNALS)
+    if buy and r.get("market_regime_ok") is None:
+        hint = ("<b>כל הפרמטרים תומכים בהיפוך.</b><br>⚠️ אין נתון SPY, ולכן לא ידוע אם השוק הכללי "
+                "מעל או מתחת לממוצע 200. כדאי לבדוק ידנית.")
+    elif buy and r.get("market_regime_ok") is False:
+        hint = ("<b>כל הפרמטרים תומכים בהיפוך.</b><br>⚠️ שים לב: השוק הכללי חלש. "
+                + spy_text_he(r.get("spy")) + " הטריגר לא נחסם, אבל כדאי זהירות.")
+    elif buy:
         hint = "<b>כל הפרמטרים תומכים בהיפוך.</b>"
     elif blocked_by_regime and r.get("market_regime_ok") is None:
         hint = ("⚠️ <b>כל הפרמטרים עברו, אבל מצב השוק הכללי לא ידוע</b> (נתוני SPY לא התקבלו), "
@@ -1028,13 +1059,14 @@ def render_html(r):
     """
 
 
-def build_html(results, mode_he, gate=None):
+def build_html(results, mode_he, gate=None, spy=None):
     body = "".join(render_html(r) for r in results)
     from zoneinfo import ZoneInfo
     _il = datetime.now(ZoneInfo("Asia/Jerusalem"))
     stamp = f"{_il.day}.{_il.month}.{_il.year} {_il:%H:%M} (שעון ישראל)"
-    regime_line = ("נדרש שמדד SPY יהיה מעל MA200 יום שלו, אחרת הטריגר נחסם"
-                   if REQUIRE_MARKET_REGIME else "לא נבדק מצב השוק הכללי")
+    regime_line = ("נדרש שמדד SPY יהיה מעל MA200 יום שלו, אחרת הטריגר נחסם. " + SPY_EXPLAIN_HE
+                   if REQUIRE_MARKET_REGIME else
+                   "מוצג לידיעה בלבד ולא חוסם טריגר. " + SPY_EXPLAIN_HE)
     HE = build_he()
     params_legend = "".join(f"<li><b>{label}:</b> {expl}</li>" for label, expl in HE.values())
     legend = f"""
@@ -1064,6 +1096,7 @@ def build_html(results, mode_he, gate=None):
   <div style="max-width:600px;margin:0 auto">
     <div style="font-size:21px;font-weight:700;margin:4px 0 2px">דוח בודק היפוך מגמה</div>
     <div style="color:#666;margin:0 0 12px;font-size:14px">{stamp} · {mode_he}</div>
+    <div style="background:{'#fff4e5' if (spy or {}).get('ok') is not True else '#f0f9f0'};border-radius:8px;padding:8px 10px;margin:0 0 12px;font-size:14px">📊 <b>מצב השוק הכללי:</b> {spy_text_he(spy)}</div>
     {gate_html(gate)}
     {body}
     {legend}
@@ -1086,14 +1119,15 @@ def qualifies_for_email(r):
 
 def main():
     tickers = load_tickers()
-    market_ok = fetch_market_regime()
-    if REQUIRE_MARKET_REGIME:
-        print(f"Market regime (SPY > 200d MA): {market_ok}")
+    spy = fetch_spy_status()
+    market_ok = spy["ok"]
+    print(f"SPY vs 200d MA: {spy}")
     reliability = load_reliability()
     rs_ratings, gate = load_rs_and_gate()
     results = [analyze(t, morning=MORNING_MODE, market_ok=market_ok) for t in tickers]
     for r in results:
         if "error" not in r:
+            r["spy"] = spy
             r["reliability"] = reliability.get(r["ticker"])
             if r["ticker"] in rs_ratings:
                 r["rs"] = rs_ratings[r["ticker"]]
@@ -1124,7 +1158,10 @@ def main():
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     text = (f"# Reversal Checker — {datetime.now(timezone.utc):%Y-%m-%d %H:%M UTC} [{mode}]\n"
             f"(needs >= {MIN_SIGNALS}/6 + mandatory structure & volume; showing only "
-            f"BUY_TRIGGER, EARLY ALERT or >= {EMAIL_MIN_CONFIRMED}/6 confirmed, {len(shown)}/{len(results)} tickers)\n\n"
+            f"BUY_TRIGGER, EARLY ALERT or >= {EMAIL_MIN_CONFIRMED}/6 confirmed, {len(shown)}/{len(results)} tickers)\n"
+            + (f"SPY vs 200d MA: {spy['gap_pct']:+.2f}% (close {spy['close']}, MA200 {spy['ma200']}, {spy['date']})"
+               if spy["ok"] is not None else "SPY vs 200d MA: no SPY data")
+            + (" -- blocks triggers\n\n" if REQUIRE_MARKET_REGIME else " -- info only, not blocking\n\n")
             + ("\n".join(render(r) for r in shown) if shown
                else "אף מניה לא עמדה היום בתנאי הסינון (טריגר מלא, התראה מוקדמת או "
                     f"{EMAIL_MIN_CONFIRMED}/6 לפחות).\n"))
@@ -1139,7 +1176,7 @@ def main():
         json.dump(results, f, indent=2, default=str)  # full, unfiltered, for the record
 
     mode_he = "בוקר (עד סגירה מלאה אחרונה)" if MORNING_MODE else "סוף יום"
-    html = build_html(shown, mode_he, gate)
+    html = build_html(shown, mode_he, gate, spy)
     if not MORNING_MODE:          # log only full-candle (scheduled after-close) runs
         log_signals(shown, gate)
     with open(os.path.join(REPORT_DIR, "latest.html"), "w") as f:
