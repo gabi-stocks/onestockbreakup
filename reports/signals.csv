@@ -76,3 +76,5 @@ date,system,ticker,setup,timing,rs,gate,close,earnings_in_window
 2026-12-03,reversal,PANW,trigger,,,,461.91,
 2026-12-17,reversal,USO,early,,,,136.02,
 2026-12-17,reversal,ZBRA,early,,,,323.18,
+2026-12-21,reversal,AAPL,early,on_time,77,caution,342.01,False
+2026-12-21,reversal,CVX,early,on_time,66,caution,204.29,False
