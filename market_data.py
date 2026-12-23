@@ -101,6 +101,31 @@ def bulk_history(tickers, period="2y", chunk=100, pause=1.0, max_fail_ratio=0.2)
     return out
 
 
+def trim_incomplete_tail(hist, cols, min_coverage=0.8):
+    """Drops trailing dates on which fewer than `min_coverage` of `cols` have
+    a Close price, so RS and breadth are computed on the last COMPLETE session.
+
+    Why (2026-12-23): hours after the close Yahoo already listed Tuesday's
+    date, but with no price for most stocks. Using that row gave an empty RS
+    list and 0% of stocks above their moving averages (a false "closed").
+
+    Returns (trimmed_hist, dropped_dates)."""
+    close = hist.get("Close")
+    cols = [c for c in cols if close is not None and c in close.columns]
+    if close is None or close.empty or not cols:
+        return hist, []
+    coverage = close[cols].notna().mean(axis=1)
+    good = coverage[coverage >= min_coverage]
+    if good.empty:
+        return hist, []
+    last_ok = good.index[-1]
+    dropped = [str(d.date()) for d in close.index[close.index > last_ok]]
+    if not dropped:
+        return hist, []
+    trimmed = {f: (df.loc[:last_ok] if not df.empty else df) for f, df in hist.items()}
+    return trimmed, dropped
+
+
 # ------------------------------------------------------------- RS rating
 def rs_score(close: pd.DataFrame) -> pd.DataFrame:
     """Weighted multi-horizon return for every date (rows) and ticker (cols).

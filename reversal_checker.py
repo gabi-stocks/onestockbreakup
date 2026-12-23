@@ -741,9 +741,23 @@ def gate_html(gate):
     if "pct_above_ma50" in gate:
         breadth = (f"<div style='font-size:13px;margin-top:3px'>מעל MA50: {gate['pct_above_ma50']}% · "
                    f"מעל MA200: {gate['pct_above_ma200']}% · ימי הפצה: {gate['distribution_days_25']}</div>")
+    stale = ""
+    if gate.get("incomplete_session"):
+        stale = (f"<div style='font-size:13px;margin-top:3px'>⚠️ נתוני יום המסחר "
+                 f"{_dmy(gate['incomplete_session'])} עדיין לא היו מלאים במקור הנתונים בזמן הריצה, "
+                 f"ולכן המחירים, דירוג RS ומצב השוק מבוססים על הסגירה של {_dmy(gate.get('date'))}.</div>")
     return (f"<div style='background:{colors[0]};color:{colors[1]};border-radius:8px;padding:10px 12px;"
             f"margin:0 0 12px;font-size:15px'><b>מצב השוק: {GATE_HE.get(state, state)}</b> · {reasons}"
-            f"{breadth}</div>")
+            f"{breadth}{stale}</div>")
+
+
+def _dmy(iso):
+    """2026-12-22 -> 22.12.2026 (falls back to the input)."""
+    try:
+        y, m, d = str(iso).split("-")
+        return f"{d}.{m}.{y}"
+    except Exception:
+        return str(iso)
 
 
 SIGNAL_FIELDS = ["date", "system", "ticker", "setup", "timing", "rs", "gate",
