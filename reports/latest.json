@@ -59,6 +59,14 @@
       "stop": 92.99,
       "risk_pct": 30.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ORCL",
       "variant": "IMPROVED",
@@ -85,8 +93,7 @@
       "median_excess_20d_%": -3.34,
       "beat_spy_20d_%": 38.5,
       "n_raw_signal_days": 44
-    },
-    "rs": 4
+    }
   },
   {
     "ticker": "HTFL",
@@ -148,6 +155,14 @@
       "stop": 39.95,
       "risk_pct": 7.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "HTFL",
       "variant": "IMPROVED",
@@ -174,8 +189,7 @@
       "median_excess_20d_%": -10.32,
       "beat_spy_20d_%": 0.0,
       "n_raw_signal_days": 1
-    },
-    "rs": 83
+    }
   },
   {
     "ticker": "QCOM",
@@ -237,6 +251,14 @@
       "stop": 144.36,
       "risk_pct": 14.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "QCOM",
       "variant": "IMPROVED",
@@ -263,8 +285,7 @@
       "median_excess_20d_%": -2.39,
       "beat_spy_20d_%": 40.0,
       "n_raw_signal_days": 29
-    },
-    "rs": 24
+    }
   },
   {
     "ticker": "TEM",
@@ -326,6 +347,14 @@
       "stop": 52.48,
       "risk_pct": 35.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "TEM",
       "variant": "IMPROVED",
@@ -353,11 +382,10 @@
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 9
     },
-    "rs": 81,
     "earnings": {
       "date": "2027-02-23",
       "end": null,
-      "days": 64,
+      "days": 63,
       "estimated": false
     }
   },
@@ -421,6 +449,14 @@
       "stop": 74.31,
       "risk_pct": 4.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "GEHC",
       "variant": "IMPROVED",
@@ -447,8 +483,7 @@
       "median_excess_20d_%": 0.83,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 18
-    },
-    "rs": 68
+    }
   },
   {
     "ticker": "AMSC",
@@ -510,6 +545,14 @@
       "stop": 22.68,
       "risk_pct": 15.2
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "AMSC",
       "variant": "IMPROVED",
@@ -536,8 +579,7 @@
       "median_excess_20d_%": 12.25,
       "beat_spy_20d_%": 62.5,
       "n_raw_signal_days": 63
-    },
-    "rs": 6
+    }
   },
   {
     "ticker": "REGN",
@@ -562,7 +604,7 @@
       "2_moving_averages": "close>1034.01(MA10) & >1012.25(MA20)=False, MA10 rising=True, MA10>MA50=True",
       "3_macd": "MACD=28.69 vs Signal=33.92 (above=False), hist=-5.23 rising=False",
       "4_rsi": "RSI=61.99 rising=False, bullishDivergence=False",
-      "5_volume": "day up=False, RVOL=0.65, up>downVol=True, RVOL5d=1.02 (info only)",
+      "5_volume": "day up=False, RVOL=0.74, up>downVol=True, RVOL5d=1.04 (info only)",
       "6_volume_profile": "close=1029.86 vs POC=809.97 (above=True)"
     },
     "he_values": {
@@ -570,7 +612,7 @@
       "2_moving_averages": "\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 1029.86 \u05de\u05e2\u05dc <bdi>MA10</bdi> (1034.01)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (1012.25)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 1033.44, \u05d4\u05d9\u05d5\u05dd 1034.01)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 928.07 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05db\u05df</span>",
       "3_macd": "MACD 28.69 \u05de\u05d5\u05dc Signal 33.92 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05dc\u05d0)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 -5.23, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 62.0, \u05e2\u05d5\u05dc\u05d4: \u05dc\u05d0<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.65</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.02 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.74</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.04 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>809.97</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 1029.86, 27.1% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 809.97,
@@ -599,6 +641,14 @@
       "stop": 987.5,
       "risk_pct": 4.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "REGN",
       "variant": "IMPROVED",
@@ -625,8 +675,7 @@
       "median_excess_20d_%": 3.03,
       "beat_spy_20d_%": 63.6,
       "n_raw_signal_days": 30
-    },
-    "rs": 95
+    }
   },
   {
     "ticker": "CBRS",
@@ -688,11 +737,19 @@
       "stop": 94.17,
       "risk_pct": 50.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": null,
     "earnings": {
       "date": "2027-03-18",
       "end": null,
-      "days": 87,
+      "days": 86,
       "estimated": false
     }
   },
@@ -756,6 +813,14 @@
       "stop": 10.89,
       "risk_pct": 11.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ODD",
       "variant": "IMPROVED",
@@ -782,8 +847,7 @@
       "median_excess_20d_%": 10.17,
       "beat_spy_20d_%": 75.0,
       "n_raw_signal_days": 7
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "RKLB",
@@ -808,7 +872,7 @@
       "2_moving_averages": "close>57.32(MA10) & >55.42(MA20)=True, MA10 rising=True, MA10>MA50=True",
       "3_macd": "MACD=0.70 vs Signal=0.07 (above=True), hist=0.63 rising=True",
       "4_rsi": "RSI=57.54 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.64, up>downVol=False, RVOL5d=1.54 (info only)",
+      "5_volume": "day up=True, RVOL=1.65, up>downVol=False, RVOL5d=1.54 (info only)",
       "6_volume_profile": "close=61.12 vs POC=63.58 (above=False)"
     },
     "he_values": {
@@ -816,7 +880,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 61.12 \u05de\u05e2\u05dc <bdi>MA10</bdi> (57.32)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (55.42)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 56.26, \u05d4\u05d9\u05d5\u05dd 57.32)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 55.62 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05db\u05df</span>",
       "3_macd": "MACD 0.70 \u05de\u05d5\u05dc Signal 0.07 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.63, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 57.5, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.64</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.54 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.65</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.54 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>63.58</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 61.12, 3.9% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 63.58,
@@ -845,6 +909,14 @@
       "stop": 50.01,
       "risk_pct": 22.2
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "RKLB",
       "variant": "IMPROVED",
@@ -871,8 +943,7 @@
       "median_excess_20d_%": 3.22,
       "beat_spy_20d_%": 64.7,
       "n_raw_signal_days": 53
-    },
-    "rs": 10
+    }
   },
   {
     "ticker": "IBM",
@@ -934,6 +1005,14 @@
       "stop": 259.67,
       "risk_pct": 8.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "IBM",
       "variant": "IMPROVED",
@@ -960,8 +1039,7 @@
       "median_excess_20d_%": 1.08,
       "beat_spy_20d_%": 73.3,
       "n_raw_signal_days": 49
-    },
-    "rs": 67
+    }
   },
   {
     "ticker": "MRVL",
@@ -986,7 +1064,7 @@
       "2_moving_averages": "close>157.73(MA10) & >151.88(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-0.44 vs Signal=-6.12 (above=True), hist=5.68 rising=True",
       "4_rsi": "RSI=57.61 rising=False, bullishDivergence=False",
-      "5_volume": "day up=False, RVOL=0.57, up>downVol=False, RVOL5d=0.90 (info only)",
+      "5_volume": "day up=False, RVOL=0.58, up>downVol=False, RVOL5d=0.90 (info only)",
       "6_volume_profile": "close=174.90 vs POC=153.58 (above=True)"
     },
     "he_values": {
@@ -994,7 +1072,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 174.90 \u05de\u05e2\u05dc <bdi>MA10</bdi> (157.73)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (151.88)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 152.58, \u05d4\u05d9\u05d5\u05dd 157.73)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 177.64 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -0.44 \u05de\u05d5\u05dc Signal -6.12 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 5.68, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 57.6, \u05e2\u05d5\u05dc\u05d4: \u05dc\u05d0<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.57</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.90 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.58</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.90 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>153.58</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 174.90, 13.9% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 153.58,
@@ -1023,6 +1101,14 @@
       "stop": 140.92,
       "risk_pct": 24.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "MRVL",
       "variant": "IMPROVED",
@@ -1050,11 +1136,10 @@
       "beat_spy_20d_%": 41.2,
       "n_raw_signal_days": 47
     },
-    "rs": 82,
     "earnings": {
       "date": "2027-03-04",
       "end": null,
-      "days": 73,
+      "days": 72,
       "estimated": false
     }
   },
@@ -1118,6 +1203,14 @@
       "stop": 8.39,
       "risk_pct": 25.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "QBTS",
       "variant": "IMPROVED",
@@ -1144,8 +1237,7 @@
       "median_excess_20d_%": 0.44,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 65
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "CHWY",
@@ -1207,6 +1299,14 @@
       "stop": 19.98,
       "risk_pct": 40.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "CHWY",
       "variant": "IMPROVED",
@@ -1233,8 +1333,7 @@
       "median_excess_20d_%": -7.74,
       "beat_spy_20d_%": 20.0,
       "n_raw_signal_days": 15
-    },
-    "rs": 92
+    }
   },
   {
     "ticker": "NKE",
@@ -1259,7 +1358,7 @@
       "2_moving_averages": "close>33.79(MA10) & >34.68(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-1.02 vs Signal=-0.81 (above=False), hist=-0.20 rising=False",
       "4_rsi": "RSI=37.96 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.38, up>downVol=False, RVOL5d=1.53 (info only)",
+      "5_volume": "day up=True, RVOL=1.39, up>downVol=False, RVOL5d=1.53 (info only)",
       "6_volume_profile": "close=32.39 vs POC=33.93 (above=False)"
     },
     "he_values": {
@@ -1267,7 +1366,7 @@
       "2_moving_averages": "\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 32.39 \u05de\u05e2\u05dc <bdi>MA10</bdi> (33.79)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (34.68)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 34.27, \u05d4\u05d9\u05d5\u05dd 33.79)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 36.36 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -1.02 \u05de\u05d5\u05dc Signal -0.81 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05dc\u05d0)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 -0.20, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 38.0, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.38</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.53 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.39</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.53 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>33.93</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 32.39, 4.5% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 33.93,
@@ -1296,6 +1395,14 @@
       "stop": 31.02,
       "risk_pct": 4.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "NKE",
       "variant": "IMPROVED",
@@ -1322,8 +1429,7 @@
       "median_excess_20d_%": -5.15,
       "beat_spy_20d_%": 12.5,
       "n_raw_signal_days": 14
-    },
-    "rs": 3
+    }
   },
   {
     "ticker": "BNTX",
@@ -1385,6 +1491,14 @@
       "stop": 80.93,
       "risk_pct": 4.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "BNTX",
       "variant": "IMPROVED",
@@ -1411,8 +1525,7 @@
       "median_excess_20d_%": -6.09,
       "beat_spy_20d_%": 25.0,
       "n_raw_signal_days": 20
-    },
-    "rs": 16
+    }
   },
   {
     "ticker": "CEG",
@@ -1437,7 +1550,7 @@
       "2_moving_averages": "close>249.39(MA10) & >248.65(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=1.73 vs Signal=-3.09 (above=True), hist=4.82 rising=True",
       "4_rsi": "RSI=62.75 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.74, up>downVol=True, RVOL5d=1.33 (info only)",
+      "5_volume": "day up=True, RVOL=0.77, up>downVol=True, RVOL5d=1.34 (info only)",
       "6_volume_profile": "close=280.73 vs POC=274.34 (above=True)"
     },
     "he_values": {
@@ -1445,7 +1558,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 280.73 \u05de\u05e2\u05dc <bdi>MA10</bdi> (249.39)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (248.65)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 243.08, \u05d4\u05d9\u05d5\u05dd 249.39)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 258.43 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD 1.73 \u05de\u05d5\u05dc Signal -3.09 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 4.82, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 62.7, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.74</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.33 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.77</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.34 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>274.34</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 280.73, 2.3% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 274.34,
@@ -1474,6 +1587,14 @@
       "stop": 223.18,
       "risk_pct": 25.8
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "CEG",
       "variant": "IMPROVED",
@@ -1500,8 +1621,7 @@
       "median_excess_20d_%": -0.23,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 30
-    },
-    "rs": 33
+    }
   },
   {
     "ticker": "ASTS",
@@ -1526,7 +1646,7 @@
       "2_moving_averages": "close>25.93(MA10) & >26.75(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-1.69 vs Signal=-2.75 (above=True), hist=1.06 rising=True",
       "4_rsi": "RSI=58.82 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=3.17, up>downVol=True, RVOL5d=1.28 (info only)",
+      "5_volume": "day up=True, RVOL=3.18, up>downVol=True, RVOL5d=1.28 (info only)",
       "6_volume_profile": "close=32.83 vs POC=58.41 (above=False)"
     },
     "he_values": {
@@ -1534,7 +1654,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 32.83 \u05de\u05e2\u05dc <bdi>MA10</bdi> (25.93)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (26.75)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 25.32, \u05d4\u05d9\u05d5\u05dd 25.93)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 32.95 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -1.69 \u05de\u05d5\u05dc Signal -2.75 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.06, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 58.8, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>3.17</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.28 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>3.18</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.28 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>58.41</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 32.83, 43.8% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 58.41,
@@ -1563,6 +1683,14 @@
       "stop": 21.52,
       "risk_pct": 52.5
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ASTS",
       "variant": "IMPROVED",
@@ -1589,8 +1717,7 @@
       "median_excess_20d_%": 6.83,
       "beat_spy_20d_%": 58.3,
       "n_raw_signal_days": 35
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "ROK",
@@ -1652,6 +1779,14 @@
       "stop": 364.82,
       "risk_pct": 9.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ROK",
       "variant": "IMPROVED",
@@ -1678,8 +1813,7 @@
       "median_excess_20d_%": -0.62,
       "beat_spy_20d_%": 44.4,
       "n_raw_signal_days": 15
-    },
-    "rs": 30
+    }
   },
   {
     "ticker": "DKS",
@@ -1741,6 +1875,14 @@
       "stop": 124.62,
       "risk_pct": 3.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "DKS",
       "variant": "IMPROVED",
@@ -1767,8 +1909,7 @@
       "median_excess_20d_%": 0.68,
       "beat_spy_20d_%": 54.5,
       "n_raw_signal_days": 24
-    },
-    "rs": 4
+    }
   },
   {
     "ticker": "COPJ",
@@ -1830,6 +1971,14 @@
       "stop": 26.33,
       "risk_pct": 2.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "COPJ",
       "variant": "IMPROVED",
@@ -1856,8 +2005,7 @@
       "median_excess_20d_%": -0.13,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 48
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "ZIM",
@@ -1867,7 +2015,7 @@
     "confirmed": 5,
     "mandatory_met": true,
     "market_regime_ok": false,
-    "BUY_TRIGGER": false,
+    "BUY_TRIGGER": true,
     "context": "",
     "checks": {
       "1_price_structure": true,
@@ -1919,6 +2067,14 @@
       "stop": 31.29,
       "risk_pct": 5.8
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ZIM",
       "variant": "IMPROVED",
@@ -1946,13 +2102,38 @@
       "beat_spy_20d_%": 53.3,
       "n_raw_signal_days": 50
     },
-    "rs": 92,
     "earnings": {
       "date": "2027-03-08",
       "end": null,
-      "days": 77,
+      "days": 76,
       "estimated": false
-    }
+    },
+    "headlines": [
+      {
+        "title_he": "\u05db\u05d9\u05e6\u05d3 \u05de\u05d2\u05d9\u05d1\u05d9\u05dd \u05de\u05e9\u05e7\u05d9\u05e2\u05d9\u05dd \u05dc-ZIM Integrated Shipping Services (ZIM) \u05d1\u05d3\u05d9\u05e7\u05ea \u05ea\u05d0\u05d9\u05de\u05d5\u05ea FMC",
+        "cat_he": "\u05e8\u05d2\u05d5\u05dc\u05e6\u05d9\u05d4",
+        "prio": 9,
+        "date_il": "10.12.2026 08:16",
+        "impact": "\u05e9\u05dc\u05d9\u05dc\u05d9\u05ea",
+        "forward": false,
+        "n_sources": 1,
+        "title": "How Investors Are Reacting To ZIM Integrated Shipping Services (ZIM) FMC Compliance Probe",
+        "publisher": "Simply Wall St.",
+        "date": "2026-12-10 06:16 UTC"
+      },
+      {
+        "title_he": "\u05d4\u05e8\u05d2\u05d5\u05dc\u05d8\u05d5\u05e8 \u05d4\u05d9\u05de\u05d9 \u05d4\u05d0\u05de\u05e8\u05d9\u05e7\u05e0\u05d9 \u05d7\u05d5\u05e7\u05e8 \u05d0\u05ea \u05e2\u05e1\u05e7\u05ea \u05d4\u05e7\u05d9\u05d1\u05d5\u05dc\u05ea \u05e9\u05dc MSC-Zim \u05d5\u05d3\u05d5\u05d7\u05d5\u05ea \u05d4\u05e4\u05dc\u05d2\u05d4 \u05e8\u05d9\u05e7\u05d4",
+        "cat_he": "\u05e8\u05d2\u05d5\u05dc\u05e6\u05d9\u05d4",
+        "prio": 9,
+        "date_il": "7.12.2026 16:59",
+        "impact": "\u05dc\u05d0 \u05d1\u05e8\u05d5\u05e8\u05d4",
+        "forward": false,
+        "n_sources": 1,
+        "title": "US maritime regulator probes MSC\u2013Zim capacity deal and blank-sailing reports",
+        "publisher": "FreightWaves",
+        "date": "2026-12-07 14:59 UTC"
+      }
+    ]
   },
   {
     "ticker": "TEVA",
@@ -2014,6 +2195,14 @@
       "stop": 36.53,
       "risk_pct": 8.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "TEVA",
       "variant": "IMPROVED",
@@ -2040,8 +2229,7 @@
       "median_excess_20d_%": -1.23,
       "beat_spy_20d_%": 47.1,
       "n_raw_signal_days": 39
-    },
-    "rs": 80
+    }
   },
   {
     "ticker": "CRL",
@@ -2066,7 +2254,7 @@
       "2_moving_averages": "close>335.56(MA10) & >341.03(MA20)=True, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=1.36 vs Signal=1.17 (above=True), hist=0.19 rising=True",
       "4_rsi": "RSI=56.66 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.55, up>downVol=False, RVOL5d=0.75 (info only)",
+      "5_volume": "day up=True, RVOL=0.71, up>downVol=False, RVOL5d=0.78 (info only)",
       "6_volume_profile": "close=350.07 vs POC=339.90 (above=True)"
     },
     "he_values": {
@@ -2074,7 +2262,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 350.07 \u05de\u05e2\u05dc <bdi>MA10</bdi> (335.56)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (341.03)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 336.74, \u05d4\u05d9\u05d5\u05dd 335.56)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 336.64 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD 1.36 \u05de\u05d5\u05dc Signal 1.17 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.19, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 56.7, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.55</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.75 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.71</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.78 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>339.90</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 350.07, 3.0% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 339.9,
@@ -2103,6 +2291,14 @@
       "stop": 314.6,
       "risk_pct": 11.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "CRL",
       "variant": "IMPROVED",
@@ -2129,8 +2325,7 @@
       "median_excess_20d_%": -4.64,
       "beat_spy_20d_%": 30.8,
       "n_raw_signal_days": 32
-    },
-    "rs": 98
+    }
   },
   {
     "ticker": "MSFT",
@@ -2155,7 +2350,7 @@
       "2_moving_averages": "close>443.92(MA10) & >461.27(MA20)=False, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-17.41 vs Signal=-18.60 (above=True), hist=1.19 rising=True",
       "4_rsi": "RSI=46.02 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=0.97, up>downVol=True, RVOL5d=1.46 (info only)",
+      "5_volume": "day up=True, RVOL=0.98, up>downVol=True, RVOL5d=1.46 (info only)",
       "6_volume_profile": "close=458.76 vs POC=498.31 (above=False)"
     },
     "he_values": {
@@ -2163,7 +2358,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 458.76 \u05de\u05e2\u05dc <bdi>MA10</bdi> (443.92)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (461.27)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 443.68, \u05d4\u05d9\u05d5\u05dd 443.92)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 500.31 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -17.41 \u05de\u05d5\u05dc Signal -18.60 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.19, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 46.0, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.97</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.46 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.98</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.46 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>498.31</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 458.76, 7.9% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 498.31,
@@ -2192,6 +2387,14 @@
       "stop": 414.48,
       "risk_pct": 10.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "MSFT",
       "variant": "IMPROVED",
@@ -2218,8 +2421,7 @@
       "median_excess_20d_%": -1.4,
       "beat_spy_20d_%": 38.9,
       "n_raw_signal_days": 32
-    },
-    "rs": 47
+    }
   },
   {
     "ticker": "GOOGL",
@@ -2244,7 +2446,7 @@
       "2_moving_averages": "close>275.57(MA10) & >280.82(MA20)=True, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-4.52 vs Signal=-6.37 (above=True), hist=1.85 rising=True",
       "4_rsi": "RSI=54.18 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=1.01, up>downVol=True, RVOL5d=1.10 (info only)",
+      "5_volume": "day up=True, RVOL=1.01, up>downVol=True, RVOL5d=1.11 (info only)",
       "6_volume_profile": "close=290.16 vs POC=284.44 (above=True)"
     },
     "he_values": {
@@ -2252,7 +2454,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 290.16 \u05de\u05e2\u05dc <bdi>MA10</bdi> (275.57)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (280.82)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 275.61, \u05d4\u05d9\u05d5\u05dd 275.57)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 296.26 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -4.52 \u05de\u05d5\u05dc Signal -6.37 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.85, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 54.2, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.01</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.10 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.01</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.11 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>284.44</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 290.16, 2.0% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 284.44,
@@ -2281,6 +2483,14 @@
       "stop": 256.41,
       "risk_pct": 13.2
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "GOOGL",
       "variant": "IMPROVED",
@@ -2307,8 +2517,7 @@
       "median_excess_20d_%": -0.29,
       "beat_spy_20d_%": 46.2,
       "n_raw_signal_days": 32
-    },
-    "rs": 15
+    }
   },
   {
     "ticker": "ETN",
@@ -2370,6 +2579,14 @@
       "stop": 302.44,
       "risk_pct": 11.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ETN",
       "variant": "IMPROVED",
@@ -2396,8 +2613,7 @@
       "median_excess_20d_%": 2.04,
       "beat_spy_20d_%": 69.2,
       "n_raw_signal_days": 34
-    },
-    "rs": 13
+    }
   },
   {
     "ticker": "VST",
@@ -2407,7 +2623,7 @@
     "confirmed": 6,
     "mandatory_met": true,
     "market_regime_ok": false,
-    "BUY_TRIGGER": false,
+    "BUY_TRIGGER": true,
     "context": "",
     "checks": {
       "1_price_structure": true,
@@ -2422,7 +2638,7 @@
       "2_moving_averages": "close>133.67(MA10) & >130.46(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=1.79 vs Signal=-0.35 (above=True), hist=2.15 rising=True",
       "4_rsi": "RSI=65.32 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=1.81, up>downVol=False, RVOL5d=0.95 (info only)",
+      "5_volume": "day up=True, RVOL=1.82, up>downVol=False, RVOL5d=0.95 (info only)",
       "6_volume_profile": "close=148.90 vs POC=140.37 (above=True)"
     },
     "he_values": {
@@ -2430,7 +2646,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 148.90 \u05de\u05e2\u05dc <bdi>MA10</bdi> (133.67)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (130.46)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 130.62, \u05d4\u05d9\u05d5\u05dd 133.67)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 135.12 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD 1.79 \u05de\u05d5\u05dc Signal -0.35 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 2.15, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 65.3, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.81</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.95 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>1.82</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.95 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>140.37</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 148.90, 6.1% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 140.37,
@@ -2459,6 +2675,14 @@
       "stop": 124.08,
       "risk_pct": 20.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "VST",
       "variant": "IMPROVED",
@@ -2486,13 +2710,13 @@
       "beat_spy_20d_%": 64.3,
       "n_raw_signal_days": 49
     },
-    "rs": 33,
     "earnings": {
       "date": "2027-02-25",
       "end": null,
-      "days": 66,
+      "days": 65,
       "estimated": false
-    }
+    },
+    "headlines": []
   },
   {
     "ticker": "DTCR",
@@ -2554,6 +2778,14 @@
       "stop": 22.87,
       "risk_pct": 9.6
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "DTCR",
       "variant": "IMPROVED",
@@ -2580,8 +2812,7 @@
       "median_excess_20d_%": 2.42,
       "beat_spy_20d_%": 53.8,
       "n_raw_signal_days": 54
-    },
-    "rs": 27
+    }
   },
   {
     "ticker": "CRDO",
@@ -2643,6 +2874,14 @@
       "stop": 82.68,
       "risk_pct": 21.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "CRDO",
       "variant": "IMPROVED",
@@ -2669,8 +2908,7 @@
       "median_excess_20d_%": 2.48,
       "beat_spy_20d_%": 66.7,
       "n_raw_signal_days": 40
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "LEU",
@@ -2732,6 +2970,14 @@
       "stop": 65.92,
       "risk_pct": 21.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "LEU",
       "variant": "IMPROVED",
@@ -2758,8 +3004,7 @@
       "median_excess_20d_%": 12.75,
       "beat_spy_20d_%": 66.7,
       "n_raw_signal_days": 48
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "INVZ",
@@ -2821,6 +3066,14 @@
       "stop": 1.78,
       "risk_pct": 45.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "INVZ",
       "variant": "IMPROVED",
@@ -2847,8 +3100,7 @@
       "median_excess_20d_%": -7.93,
       "beat_spy_20d_%": 40.0,
       "n_raw_signal_days": 37
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "NVDA",
@@ -2873,7 +3125,7 @@
       "2_moving_averages": "close>130.23(MA10) & >140.19(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-10.63 vs Signal=-13.55 (above=True), hist=2.92 rising=True",
       "4_rsi": "RSI=46.23 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=0.75, up>downVol=True, RVOL5d=1.36 (info only)",
+      "5_volume": "day up=True, RVOL=0.76, up>downVol=True, RVOL5d=1.37 (info only)",
       "6_volume_profile": "close=141.44 vs POC=166.03 (above=False)"
     },
     "he_values": {
@@ -2881,7 +3133,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 141.44 \u05de\u05e2\u05dc <bdi>MA10</bdi> (130.23)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (140.19)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 128.94, \u05d4\u05d9\u05d5\u05dd 130.23)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 172.38 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -10.63 \u05de\u05d5\u05dc Signal -13.55 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 2.92, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 46.2, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.75</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.36 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.76</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.37 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>166.03</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 141.44, 14.8% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 166.03,
@@ -2910,6 +3162,14 @@
       "stop": 117.07,
       "risk_pct": 20.8
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "NVDA",
       "variant": "IMPROVED",
@@ -2936,8 +3196,7 @@
       "median_excess_20d_%": -0.32,
       "beat_spy_20d_%": 47.1,
       "n_raw_signal_days": 40
-    },
-    "rs": 2
+    }
   },
   {
     "ticker": "ARM",
@@ -2999,6 +3258,14 @@
       "stop": 147.2,
       "risk_pct": 34.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ARM",
       "variant": "IMPROVED",
@@ -3025,8 +3292,7 @@
       "median_excess_20d_%": -3.25,
       "beat_spy_20d_%": 40.0,
       "n_raw_signal_days": 25
-    },
-    "rs": 31
+    }
   },
   {
     "ticker": "NOW",
@@ -3088,6 +3354,14 @@
       "stop": 73.5,
       "risk_pct": 6.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "NOW",
       "variant": "IMPROVED",
@@ -3114,8 +3388,7 @@
       "median_excess_20d_%": -2.01,
       "beat_spy_20d_%": 30.8,
       "n_raw_signal_days": 31
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "SPCX",
@@ -3177,6 +3450,14 @@
       "stop": 126.7,
       "risk_pct": 19.8
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": null
   },
   {
@@ -3187,7 +3468,7 @@
     "confirmed": 5,
     "mandatory_met": true,
     "market_regime_ok": false,
-    "BUY_TRIGGER": false,
+    "BUY_TRIGGER": true,
     "context": "",
     "checks": {
       "1_price_structure": true,
@@ -3239,6 +3520,14 @@
       "stop": 8.03,
       "risk_pct": 39.5
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "LUNR",
       "variant": "IMPROVED",
@@ -3266,13 +3555,13 @@
       "beat_spy_20d_%": 35.7,
       "n_raw_signal_days": 35
     },
-    "rs": 2,
     "earnings": {
       "date": "2027-03-25",
       "end": null,
-      "days": 94,
+      "days": 93,
       "estimated": false
-    }
+    },
+    "headlines": []
   },
   {
     "ticker": "USO",
@@ -3334,6 +3623,14 @@
       "stop": 125.52,
       "risk_pct": 9.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "USO",
       "variant": "IMPROVED",
@@ -3360,8 +3657,7 @@
       "median_excess_20d_%": 2.79,
       "beat_spy_20d_%": 66.7,
       "n_raw_signal_days": 41
-    },
-    "rs": 91
+    }
   },
   {
     "ticker": "GEV",
@@ -3386,7 +3682,7 @@
       "2_moving_averages": "close>747.96(MA10) & >758.17(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-6.70 vs Signal=-20.55 (above=True), hist=13.85 rising=True",
       "4_rsi": "RSI=56.76 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.60, up>downVol=False, RVOL5d=0.89 (info only)",
+      "5_volume": "day up=True, RVOL=0.66, up>downVol=False, RVOL5d=0.91 (info only)",
       "6_volume_profile": "close=822.17 vs POC=923.16 (above=False)"
     },
     "he_values": {
@@ -3394,7 +3690,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 822.17 \u05de\u05e2\u05dc <bdi>MA10</bdi> (747.96)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (758.17)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 735.63, \u05d4\u05d9\u05d5\u05dd 747.96)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 813.61 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -6.70 \u05de\u05d5\u05dc Signal -20.55 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 13.85, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 56.8, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.60</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.89 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.66</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 0.91 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>923.16</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 822.17, 10.9% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 923.16,
@@ -3423,6 +3719,14 @@
       "stop": 674.98,
       "risk_pct": 21.8
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "GEV",
       "variant": "IMPROVED",
@@ -3449,8 +3753,7 @@
       "median_excess_20d_%": 0.59,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 15
-    },
-    "rs": 25
+    }
   },
   {
     "ticker": "IREN",
@@ -3475,7 +3778,7 @@
       "2_moving_averages": "close>13.00(MA10) & >13.75(MA20)=False, MA10 rising=False, MA10>MA50=False",
       "3_macd": "MACD=-1.91 vs Signal=-2.43 (above=True), hist=0.52 rising=True",
       "4_rsi": "RSI=42.18 rising=False, bullishDivergence=True",
-      "5_volume": "day up=False, RVOL=0.85, up>downVol=True, RVOL5d=1.10 (info only)",
+      "5_volume": "day up=False, RVOL=0.85, up>downVol=False, RVOL5d=1.10 (info only)",
       "6_volume_profile": "close=13.50 vs POC=41.52 (above=False)"
     },
     "he_values": {
@@ -3483,7 +3786,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 13.50 \u05de\u05e2\u05dc <bdi>MA10</bdi> (13.00)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (13.75)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 13.01, \u05d4\u05d9\u05d5\u05dd 13.00)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 19.56 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -1.91 \u05de\u05d5\u05dc Signal -2.43 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 0.52, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 42.2, \u05e2\u05d5\u05dc\u05d4: \u05dc\u05d0<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.85</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.10 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05dc\u05d0<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.85</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.10 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>41.52</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 13.50, 67.5% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 41.52,
@@ -3492,7 +3795,7 @@
       "2_moving_averages": 0.333,
       "3_macd": 1.0,
       "4_rsi": 0.333,
-      "5_volume": 0.333,
+      "5_volume": 0.0,
       "6_volume_profile": 0.163
     },
     "closest": "2_moving_averages",
@@ -3511,6 +3814,14 @@
       "pullback_pct": -77.6,
       "stop": 10.96,
       "risk_pct": 23.2
+    },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
     },
     "reliability": {
       "ticker": "IREN",
@@ -3538,8 +3849,7 @@
       "median_excess_20d_%": 2.61,
       "beat_spy_20d_%": 53.3,
       "n_raw_signal_days": 57
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "QTUM",
@@ -3601,6 +3911,14 @@
       "stop": 119.63,
       "risk_pct": 11.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "QTUM",
       "variant": "IMPROVED",
@@ -3627,8 +3945,7 @@
       "median_excess_20d_%": 0.19,
       "beat_spy_20d_%": 52.9,
       "n_raw_signal_days": 73
-    },
-    "rs": 36
+    }
   },
   {
     "ticker": "CHKP",
@@ -3690,6 +4007,14 @@
       "stop": 161.49,
       "risk_pct": 10.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "CHKP",
       "variant": "IMPROVED",
@@ -3716,8 +4041,7 @@
       "median_excess_20d_%": 0.44,
       "beat_spy_20d_%": 55.6,
       "n_raw_signal_days": 28
-    },
-    "rs": 86
+    }
   },
   {
     "ticker": "ZBRA",
@@ -3779,6 +4103,14 @@
       "stop": 296.01,
       "risk_pct": 10.6
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ZBRA",
       "variant": "IMPROVED",
@@ -3805,8 +4137,7 @@
       "median_excess_20d_%": -4.82,
       "beat_spy_20d_%": 36.4,
       "n_raw_signal_days": 20
-    },
-    "rs": 84
+    }
   },
   {
     "ticker": "XAR",
@@ -3868,6 +4199,14 @@
       "stop": 218.84,
       "risk_pct": 10.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "XAR",
       "variant": "IMPROVED",
@@ -3894,8 +4233,7 @@
       "median_excess_20d_%": 2.44,
       "beat_spy_20d_%": 57.1,
       "n_raw_signal_days": 46
-    },
-    "rs": 28
+    }
   },
   {
     "ticker": "JPM",
@@ -3957,6 +4295,14 @@
       "stop": 285.21,
       "risk_pct": 7.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "JPM",
       "variant": "IMPROVED",
@@ -3983,8 +4329,7 @@
       "median_excess_20d_%": 0.41,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 33
-    },
-    "rs": 26
+    }
   },
   {
     "ticker": "IBIT",
@@ -4046,6 +4391,14 @@
       "stop": 23.78,
       "risk_pct": 6.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "IBIT",
       "variant": "IMPROVED",
@@ -4072,8 +4425,7 @@
       "median_excess_20d_%": -0.87,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 25
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "COIN",
@@ -4098,7 +4450,7 @@
       "2_moving_averages": "close>95.91(MA10) & >99.49(MA20)=False, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-9.67 vs Signal=-11.19 (above=True), hist=1.52 rising=True",
       "4_rsi": "RSI=41.39 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.85, up>downVol=True, RVOL5d=1.10 (info only)",
+      "5_volume": "day up=True, RVOL=0.86, up>downVol=True, RVOL5d=1.10 (info only)",
       "6_volume_profile": "close=96.83 vs POC=172.45 (above=False)"
     },
     "he_values": {
@@ -4106,7 +4458,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 96.83 \u05de\u05e2\u05dc <bdi>MA10</bdi> (95.91)<br>\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (99.49)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 95.85, \u05d4\u05d9\u05d5\u05dd 95.91)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 128.89 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -9.67 \u05de\u05d5\u05dc Signal -11.19 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.52, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 41.4, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.85</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.10 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.86</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.10 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>172.45</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 96.83, 43.8% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 172.45,
@@ -4135,6 +4487,14 @@
       "stop": 83.85,
       "risk_pct": 15.5
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "COIN",
       "variant": "IMPROVED",
@@ -4161,8 +4521,7 @@
       "median_excess_20d_%": -5.24,
       "beat_spy_20d_%": 41.7,
       "n_raw_signal_days": 31
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "HOOD",
@@ -4187,7 +4546,7 @@
       "2_moving_averages": "close>69.62(MA10) & >69.64(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=-2.39 vs Signal=-3.84 (above=True), hist=1.45 rising=True",
       "4_rsi": "RSI=52.81 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.78, up>downVol=True, RVOL5d=1.02 (info only)",
+      "5_volume": "day up=True, RVOL=0.79, up>downVol=True, RVOL5d=1.02 (info only)",
       "6_volume_profile": "close=75.05 vs POC=112.84 (above=False)"
     },
     "he_values": {
@@ -4195,7 +4554,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 75.05 \u05de\u05e2\u05dc <bdi>MA10</bdi> (69.62)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (69.64)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 68.61, \u05d4\u05d9\u05d5\u05dd 69.62)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 80.52 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD -2.39 \u05de\u05d5\u05dc Signal -3.84 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.45, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 52.8, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.78</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.02 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.79</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.02 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>112.84</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 75.05, 33.5% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 112.84,
@@ -4224,6 +4583,14 @@
       "stop": 62.27,
       "risk_pct": 20.5
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "HOOD",
       "variant": "IMPROVED",
@@ -4250,8 +4617,7 @@
       "median_excess_20d_%": 9.5,
       "beat_spy_20d_%": 64.3,
       "n_raw_signal_days": 47
-    },
-    "rs": 2
+    }
   },
   {
     "ticker": "TER",
@@ -4313,6 +4679,14 @@
       "stop": 206.91,
       "risk_pct": 18.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "TER",
       "variant": "IMPROVED",
@@ -4339,8 +4713,7 @@
       "median_excess_20d_%": 3.9,
       "beat_spy_20d_%": 61.5,
       "n_raw_signal_days": 26
-    },
-    "rs": 4
+    }
   },
   {
     "ticker": "OKLO",
@@ -4402,6 +4775,14 @@
       "stop": 17.23,
       "risk_pct": 27.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "OKLO",
       "variant": "IMPROVED",
@@ -4428,8 +4809,7 @@
       "median_excess_20d_%": 5.32,
       "beat_spy_20d_%": 50.0,
       "n_raw_signal_days": 55
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "NNE",
@@ -4491,6 +4871,14 @@
       "stop": 6.25,
       "risk_pct": 24.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "NNE",
       "variant": "IMPROVED",
@@ -4517,8 +4905,7 @@
       "median_excess_20d_%": 6.02,
       "beat_spy_20d_%": 75.0,
       "n_raw_signal_days": 16
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "KRE",
@@ -4580,6 +4967,14 @@
       "stop": 59.28,
       "risk_pct": 2.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "KRE",
       "variant": "IMPROVED",
@@ -4606,8 +5001,7 @@
       "median_excess_20d_%": -2.15,
       "beat_spy_20d_%": 38.5,
       "n_raw_signal_days": 31
-    },
-    "rs": 14
+    }
   },
   {
     "ticker": "PANW",
@@ -4632,7 +5026,7 @@
       "2_moving_averages": "close>457.77(MA10) & >429.84(MA20)=True, MA10 rising=True, MA10>MA50=True",
       "3_macd": "MACD=29.36 vs Signal=25.12 (above=True), hist=4.23 rising=True",
       "4_rsi": "RSI=70.92 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.85, up>downVol=True, RVOL5d=1.16 (info only)",
+      "5_volume": "day up=True, RVOL=0.86, up>downVol=True, RVOL5d=1.16 (info only)",
       "6_volume_profile": "close=493.26 vs POC=362.64 (above=True)"
     },
     "he_values": {
@@ -4640,7 +5034,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 493.26 \u05de\u05e2\u05dc <bdi>MA10</bdi> (457.77)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (429.84)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 451.87, \u05d4\u05d9\u05d5\u05dd 457.77)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 383.47 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05db\u05df</span>",
       "3_macd": "MACD 29.36 \u05de\u05d5\u05dc Signal 25.12 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 4.23, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 70.9, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.85</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.16 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.86</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.16 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>362.64</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 493.26, 36.0% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 362.64,
@@ -4669,6 +5063,14 @@
       "stop": 416.29,
       "risk_pct": 18.5
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "PANW",
       "variant": "IMPROVED",
@@ -4696,11 +5098,10 @@
       "beat_spy_20d_%": 46.2,
       "n_raw_signal_days": 39
     },
-    "rs": 99,
     "earnings": {
       "date": "2027-02-16",
       "end": null,
-      "days": 57,
+      "days": 56,
       "estimated": false
     }
   },
@@ -4764,6 +5165,14 @@
       "stop": 319.97,
       "risk_pct": 6.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "AAPL",
       "variant": "IMPROVED",
@@ -4791,39 +5200,13 @@
       "beat_spy_20d_%": 71.4,
       "n_raw_signal_days": 25
     },
-    "rs": 77,
     "earnings": {
       "date": "2027-01-28",
       "end": null,
-      "days": 38,
+      "days": 37,
       "estimated": false
     },
-    "headlines": [
-      {
-        "title_he": "\u05d4\u05d6\u05d3\u05de\u05e0\u05d5\u05ea \u05d0\u05d7\u05e8\u05d5\u05e0\u05d4 \u05dc\u05de\u05d9\u05dc\u05d9\u05d5\u05e0\u05d9 \u05e8\u05d5\u05db\u05e9\u05d9 \u05d0\u05d9\u05d9\u05e4\u05d5\u05df \u05dc\u05ea\u05d1\u05d5\u05e2 \u05de\u05d6\u05d5\u05de\u05df \u05de\u05d4\u05d4\u05e1\u05d3\u05e8 \u05e9\u05dc \u05d0\u05e4\u05dc \u05d1\u05e1\u05da 250 \u05de\u05d9\u05dc\u05d9\u05d5\u05df \u05d3\u05d5\u05dc\u05e8 \u05d1\u05e1\u05d9\u05e8\u05d9",
-        "cat_he": "\u05de\u05e9\u05e4\u05d8 \u05d5\u05d7\u05e7\u05d9\u05e8\u05d5\u05ea",
-        "prio": 7,
-        "date_il": "21.12.2026 21:52",
-        "impact": "\u05dc\u05d0 \u05d1\u05e8\u05d5\u05e8\u05d4",
-        "forward": false,
-        "n_sources": 1,
-        "title": "Last chance for millions of iPhone buyers to claim cash from Apple\u2019s $250M Siri settlement",
-        "publisher": "NY Post",
-        "date": "2026-12-21 19:52 UTC"
-      },
-      {
-        "title_he": "\u05e4\u05e1\u05e4\u05e1\u05ea\u05dd \u05d0\u05ea \u05d4-Apple's Run? \u05d1\u05de\u05d4 \u05d4\u05de\u05d7\u05d6\u05d9\u05e7\u05d9\u05dd \u05d4\u05d9\u05d5 \u05e6\u05e8\u05d9\u05db\u05d9\u05dd \u05dc\u05d4\u05d0\u05de\u05d9\u05df",
-        "cat_he": "\u05d3\u05d5\u05d7 \u05db\u05e1\u05e4\u05d9 \u05d5\u05ea\u05d7\u05d6\u05d9\u05ea",
-        "prio": 10,
-        "date_il": "21.12.2026 21:09",
-        "impact": "\u05e9\u05dc\u05d9\u05dc\u05d9\u05ea",
-        "forward": false,
-        "n_sources": 1,
-        "title": "Missed Apple's Run? What Holders Had To Believe",
-        "publisher": "Simply Wall St.",
-        "date": "2026-12-21 19:09 UTC"
-      }
-    ]
+    "headlines": []
   },
   {
     "ticker": "TSEM",
@@ -4885,6 +5268,14 @@
       "stop": 119.04,
       "risk_pct": 23.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "TSEM",
       "variant": "IMPROVED",
@@ -4911,8 +5302,7 @@
       "median_excess_20d_%": 1.17,
       "beat_spy_20d_%": 64.7,
       "n_raw_signal_days": 50
-    },
-    "rs": 4
+    }
   },
   {
     "ticker": "TLT",
@@ -4974,6 +5364,14 @@
       "stop": 79.01,
       "risk_pct": 1.2
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "TLT",
       "variant": "IMPROVED",
@@ -5000,8 +5398,7 @@
       "median_excess_20d_%": -1.48,
       "beat_spy_20d_%": 22.2,
       "n_raw_signal_days": 17
-    },
-    "rs": 24
+    }
   },
   {
     "ticker": "IEF",
@@ -5063,6 +5460,14 @@
       "stop": 89.74,
       "risk_pct": 1.1
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "IEF",
       "variant": "IMPROVED",
@@ -5089,8 +5494,7 @@
       "median_excess_20d_%": -0.74,
       "beat_spy_20d_%": 28.6,
       "n_raw_signal_days": 20
-    },
-    "rs": 29
+    }
   },
   {
     "ticker": "VCLT",
@@ -5152,6 +5556,14 @@
       "stop": 68.51,
       "risk_pct": 1.3
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "VCLT",
       "variant": "IMPROVED",
@@ -5178,8 +5590,7 @@
       "median_excess_20d_%": -3.88,
       "beat_spy_20d_%": 18.2,
       "n_raw_signal_days": 25
-    },
-    "rs": 23
+    }
   },
   {
     "ticker": "AMZN",
@@ -5204,7 +5615,7 @@
       "2_moving_averages": "close>256.71(MA10) & >256.28(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=1.03 vs Signal=-0.23 (above=True), hist=1.26 rising=True",
       "4_rsi": "RSI=60.69 rising=True, bullishDivergence=True",
-      "5_volume": "day up=True, RVOL=0.95, up>downVol=True, RVOL5d=1.20 (info only)",
+      "5_volume": "day up=True, RVOL=0.96, up>downVol=True, RVOL5d=1.21 (info only)",
       "6_volume_profile": "close=269.62 vs POC=259.35 (above=True)"
     },
     "he_values": {
@@ -5212,7 +5623,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 269.62 \u05de\u05e2\u05dc <bdi>MA10</bdi> (256.71)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (256.28)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 254.29, \u05d4\u05d9\u05d5\u05dd 256.71)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 256.74 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD 1.03 \u05de\u05d5\u05dc Signal -0.23 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 1.26, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 60.7, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05db\u05df",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.95</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.20 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.96</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.21 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>259.35</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 269.62, 4.0% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 259.35,
@@ -5241,6 +5652,14 @@
       "stop": 243.1,
       "risk_pct": 10.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "AMZN",
       "variant": "IMPROVED",
@@ -5267,8 +5686,7 @@
       "median_excess_20d_%": -1.79,
       "beat_spy_20d_%": 43.8,
       "n_raw_signal_days": 34
-    },
-    "rs": 75
+    }
   },
   {
     "ticker": "ESLT",
@@ -5330,6 +5748,14 @@
       "stop": 723.26,
       "risk_pct": 18.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "ESLT",
       "variant": "IMPROVED",
@@ -5356,8 +5782,7 @@
       "median_excess_20d_%": -1.14,
       "beat_spy_20d_%": 30.0,
       "n_raw_signal_days": 27
-    },
-    "rs": 81
+    }
   },
   {
     "ticker": "KKR",
@@ -5419,6 +5844,14 @@
       "stop": 83.8,
       "risk_pct": 11.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "KKR",
       "variant": "IMPROVED",
@@ -5445,8 +5878,7 @@
       "median_excess_20d_%": -0.59,
       "beat_spy_20d_%": 43.8,
       "n_raw_signal_days": 39
-    },
-    "rs": 21
+    }
   },
   {
     "ticker": "REMX",
@@ -5508,6 +5940,14 @@
       "stop": 43.45,
       "risk_pct": 5.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "REMX",
       "variant": "IMPROVED",
@@ -5534,8 +5974,7 @@
       "median_excess_20d_%": -3.74,
       "beat_spy_20d_%": 46.7,
       "n_raw_signal_days": 50
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "FCX",
@@ -5597,6 +6036,14 @@
       "stop": 46.63,
       "risk_pct": 10.5
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "FCX",
       "variant": "IMPROVED",
@@ -5623,8 +6070,7 @@
       "median_excess_20d_%": -6.45,
       "beat_spy_20d_%": 46.2,
       "n_raw_signal_days": 26
-    },
-    "rs": 9
+    }
   },
   {
     "ticker": "MP",
@@ -5686,6 +6132,14 @@
       "stop": 31.31,
       "risk_pct": 14.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "MP",
       "variant": "IMPROVED",
@@ -5712,8 +6166,7 @@
       "median_excess_20d_%": -3.35,
       "beat_spy_20d_%": 33.3,
       "n_raw_signal_days": 35
-    },
-    "rs": 1
+    }
   },
   {
     "ticker": "COPX",
@@ -5775,6 +6228,14 @@
       "stop": 57.13,
       "risk_pct": 6.6
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "COPX",
       "variant": "IMPROVED",
@@ -5801,8 +6262,7 @@
       "median_excess_20d_%": 0.42,
       "beat_spy_20d_%": 58.8,
       "n_raw_signal_days": 58
-    },
-    "rs": 4
+    }
   },
   {
     "ticker": "IGV",
@@ -5864,6 +6324,14 @@
       "stop": 94.67,
       "risk_pct": 10.5
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "IGV",
       "variant": "IMPROVED",
@@ -5891,7 +6359,6 @@
       "beat_spy_20d_%": 43.8,
       "n_raw_signal_days": 39
     },
-    "rs": 58,
     "earnings": null
   },
   {
@@ -5954,6 +6421,14 @@
       "stop": 53.95,
       "risk_pct": 5.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "IFRA",
       "variant": "IMPROVED",
@@ -5980,8 +6455,7 @@
       "median_excess_20d_%": -0.94,
       "beat_spy_20d_%": 37.5,
       "n_raw_signal_days": 29
-    },
-    "rs": 39
+    }
   },
   {
     "ticker": "AVGO",
@@ -6006,7 +6480,7 @@
       "2_moving_averages": "close>354.05(MA10) & >337.32(MA20)=True, MA10 rising=True, MA10>MA50=True",
       "3_macd": "MACD=13.84 vs Signal=5.14 (above=True), hist=8.70 rising=True",
       "4_rsi": "RSI=69.35 rising=True, bullishDivergence=False",
-      "5_volume": "day up=True, RVOL=0.79, up>downVol=True, RVOL5d=1.71 (info only)",
+      "5_volume": "day up=True, RVOL=0.80, up>downVol=True, RVOL5d=1.71 (info only)",
       "6_volume_profile": "close=399.79 vs POC=363.73 (above=True)"
     },
     "he_values": {
@@ -6014,7 +6488,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 399.79 \u05de\u05e2\u05dc <bdi>MA10</bdi> (354.05)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (337.32)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 337.71, \u05d4\u05d9\u05d5\u05dd 354.05)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 335.54 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05db\u05df</span>",
       "3_macd": "MACD 13.84 \u05de\u05d5\u05dc Signal 5.14 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 8.70, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05db\u05df",
       "4_rsi": "\u05e2\u05e8\u05da 69.4, \u05e2\u05d5\u05dc\u05d4: \u05db\u05df<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.79</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.71 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05db\u05df \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.80</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.71 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>363.73</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 399.79, 9.9% \u05de\u05e2\u05dc \u05d4-POC"
     },
     "poc": 363.73,
@@ -6043,6 +6517,14 @@
       "stop": 302.49,
       "risk_pct": 32.2
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "AVGO",
       "variant": "IMPROVED",
@@ -6070,11 +6552,10 @@
       "beat_spy_20d_%": 58.8,
       "n_raw_signal_days": 41
     },
-    "rs": 73,
     "earnings": {
       "date": "2027-03-03",
       "end": null,
-      "days": 72,
+      "days": 71,
       "estimated": false
     }
   },
@@ -6138,6 +6619,14 @@
       "stop": 44.91,
       "risk_pct": 11.9
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "CGNX",
       "variant": "IMPROVED",
@@ -6164,8 +6653,7 @@
       "median_excess_20d_%": 1.04,
       "beat_spy_20d_%": 66.7,
       "n_raw_signal_days": 21
-    },
-    "rs": 30
+    }
   },
   {
     "ticker": "XLE",
@@ -6227,6 +6715,14 @@
       "stop": 56.14,
       "risk_pct": 7.8
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "XLE",
       "variant": "IMPROVED",
@@ -6253,8 +6749,7 @@
       "median_excess_20d_%": 0.37,
       "beat_spy_20d_%": 70.0,
       "n_raw_signal_days": 37
-    },
-    "rs": 62
+    }
   },
   {
     "ticker": "CVX",
@@ -6316,6 +6811,14 @@
       "stop": 188.55,
       "risk_pct": 8.4
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "CVX",
       "variant": "IMPROVED",
@@ -6343,25 +6846,36 @@
       "beat_spy_20d_%": 45.5,
       "n_raw_signal_days": 31
     },
-    "rs": 66,
     "earnings": {
       "date": "2027-01-29",
       "end": null,
-      "days": 39,
+      "days": 38,
       "estimated": false
     },
     "headlines": [
       {
-        "title_he": "\u05e9\u05d1\u05e8\u05d5\u05df \u05d0\u05d5 \u05d0\u05d1\u05d9\u05d9\u05e0\u05d8: \u05d0\u05e0\u05d9 \u05d9\u05db\u05d5\u05dc \u05dc\u05d1\u05d7\u05d5\u05e8 \u05e8\u05e7 \u05de\u05e0\u05d9\u05d9\u05ea \u05d3\u05d9\u05d1\u05d9\u05d3\u05e0\u05d3 \u05d0\u05d7\u05ea \u05dc-20 \u05d4\u05e9\u05e0\u05d9\u05dd \u05d4\u05d1\u05d0\u05d5\u05ea. \u05d4\u05e0\u05d4 \u05e9\u05dc\u05d9",
-        "cat_he": "\u05d4\u05d5\u05df \u05d5\u05d3\u05d9\u05dc\u05d5\u05dc",
-        "prio": 8,
-        "date_il": "21.12.2026 18:37",
+        "title_he": "\u05e9\u05d1\u05e8\u05d5\u05df \u05de\u05e6\u05d9\u05e2\u05d4 \u05d3\u05d9\u05d1\u05d9\u05d3\u05e0\u05d3 \u05d5\u05d7\u05e9\u05d9\u05e4\u05d4 \u05dc\u05d0\u05e0\u05e8\u05d2\u05d9\u05d4 \u05d1\u05e8\u05d5\u05d5\u05d7 \u05e9\u05dc \u05d0\u05d7\u05d3 \u05e2\u05e9\u05e8 \u05e4\u05e2\u05de\u05d9\u05dd",
+        "cat_he": "\u05d3\u05d5\u05d7 \u05db\u05e1\u05e4\u05d9 \u05d5\u05ea\u05d7\u05d6\u05d9\u05ea",
+        "prio": 10,
+        "date_il": "23.12.2026 00:21",
         "impact": "\u05dc\u05d0 \u05d1\u05e8\u05d5\u05e8\u05d4",
         "forward": false,
         "n_sources": 1,
-        "title": "Chevron or Avient: I Can Only Pick One Dividend Stock for the Next 20 Years. Here\u2019s Mine",
-        "publisher": "TIKR",
-        "date": "2026-12-21 16:37 UTC"
+        "title": "Chevron Offers A Dividend And Energy Exposure At Eleven Times Earnings",
+        "publisher": " TheStreet",
+        "date": "2026-12-22 22:21 UTC"
+      },
+      {
+        "title_he": "\u05db\u05d9\u05e6\u05d3 \u05dc\u05d1\u05e0\u05d5\u05ea \u05d4\u05db\u05e0\u05e1\u05d4 \u05e9\u05dc 1,000 \u05d3\u05d5\u05dc\u05e8 \u05de\u05d3\u05d9 \u05d7\u05d5\u05d3\u05e9 \u05e2\u05dd \u05e9\u05d1\u05e8\u05d5\u05df, \u05d4\u05d1\u05d5\u05e8\u05e1\u05d4 \u05d1\u05e8\u05e7\u05e9\u05d9\u05d9\u05e8 \u05d2\u05d5\u05d1\u05d4 600 \u05de\u05d9\u05dc\u05d9\u05d5\u05df \u05d3\u05d5\u05dc\u05e8 \u05d1\u05e9\u05e0\u05d4.",
+        "cat_he": "\u05d4\u05d5\u05df \u05d5\u05d3\u05d9\u05dc\u05d5\u05dc",
+        "prio": 8,
+        "date_il": "22.12.2026 16:17",
+        "impact": "\u05dc\u05d0 \u05d1\u05e8\u05d5\u05e8\u05d4",
+        "forward": false,
+        "n_sources": 1,
+        "title": "How to Build $1,000 a Month in Dividend Income With Chevron, the Stock Berkshire Collects $600 Million a Year From",
+        "publisher": "24/7 Wall St.",
+        "date": "2026-12-22 14:17 UTC"
       }
     ]
   },
@@ -6425,6 +6939,14 @@
       "stop": 60.65,
       "risk_pct": 3.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "LEN",
       "variant": "IMPROVED",
@@ -6451,8 +6973,7 @@
       "median_excess_20d_%": -8.11,
       "beat_spy_20d_%": 18.2,
       "n_raw_signal_days": 19
-    },
-    "rs": 2
+    }
   },
   {
     "ticker": "FLEX",
@@ -6514,6 +7035,14 @@
       "stop": 65.8,
       "risk_pct": 33.0
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "FLEX",
       "variant": "IMPROVED",
@@ -6541,11 +7070,10 @@
       "beat_spy_20d_%": 62.5,
       "n_raw_signal_days": 36
     },
-    "rs": 29,
     "earnings": {
       "date": "2027-01-27",
       "end": null,
-      "days": 37,
+      "days": 36,
       "estimated": false
     }
   },
@@ -6572,7 +7100,7 @@
       "2_moving_averages": "close>3.28(MA10) & >2.74(MA20)=False, MA10 rising=False, MA10>MA50=True",
       "3_macd": "MACD=0.42 vs Signal=0.45 (above=False), hist=-0.03 rising=False",
       "4_rsi": "RSI=54.00 rising=False, bullishDivergence=False",
-      "5_volume": "day up=False, RVOL=0.73, up>downVol=True, RVOL5d=3.39 (info only)",
+      "5_volume": "day up=False, RVOL=0.74, up>downVol=True, RVOL5d=3.39 (info only)",
       "6_volume_profile": "close=2.95 vs POC=3.00 (above=False)"
     },
     "he_values": {
@@ -6580,7 +7108,7 @@
       "2_moving_averages": "\u2717 \u05e1\u05d2\u05d9\u05e8\u05d4 2.95 \u05de\u05e2\u05dc <bdi>MA10</bdi> (3.28)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (2.74)<br>\u2717 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 3.37, \u05d4\u05d9\u05d5\u05dd 3.28)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 1.99 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05db\u05df</span>",
       "3_macd": "MACD 0.42 \u05de\u05d5\u05dc Signal 0.45 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05dc\u05d0)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 -0.03, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 54.0, \u05e2\u05d5\u05dc\u05d4: \u05dc\u05d0<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.73</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 3.39 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.74</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 3.39 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>3.00</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 2.95, 1.7% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 3.0,
@@ -6609,6 +7137,14 @@
       "stop": 2.64,
       "risk_pct": 11.6
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "LAES",
       "variant": "IMPROVED",
@@ -6635,8 +7171,7 @@
       "median_excess_20d_%": 9.84,
       "beat_spy_20d_%": 60.0,
       "n_raw_signal_days": 24
-    },
-    "rs": 42
+    }
   },
   {
     "ticker": "SLGL",
@@ -6698,6 +7233,14 @@
       "stop": 196.02,
       "risk_pct": 23.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "SLGL",
       "variant": "IMPROVED",
@@ -6724,8 +7267,7 @@
       "median_excess_20d_%": 10.88,
       "beat_spy_20d_%": 55.6,
       "n_raw_signal_days": 19
-    },
-    "rs": 99
+    }
   },
   {
     "ticker": "AER",
@@ -6787,6 +7329,14 @@
       "stop": 164.13,
       "risk_pct": 4.8
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "AER",
       "variant": "IMPROVED",
@@ -6813,8 +7363,7 @@
       "median_excess_20d_%": -0.52,
       "beat_spy_20d_%": 35.7,
       "n_raw_signal_days": 24
-    },
-    "rs": 83
+    }
   },
   {
     "ticker": "MU",
@@ -6839,7 +7388,7 @@
       "2_moving_averages": "close>762.16(MA10) & >725.76(MA20)=True, MA10 rising=True, MA10>MA50=False",
       "3_macd": "MACD=9.41 vs Signal=-9.69 (above=True), hist=19.10 rising=False",
       "4_rsi": "RSI=54.06 rising=False, bullishDivergence=False",
-      "5_volume": "day up=False, RVOL=0.69, up>downVol=True, RVOL5d=1.43 (info only)",
+      "5_volume": "day up=False, RVOL=0.72, up>downVol=True, RVOL5d=1.44 (info only)",
       "6_volume_profile": "close=800.00 vs POC=931.44 (above=False)"
     },
     "he_values": {
@@ -6847,7 +7396,7 @@
       "2_moving_averages": "\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 800.00 \u05de\u05e2\u05dc <bdi>MA10</bdi> (762.16)<br>\u2713 \u05e1\u05d2\u05d9\u05e8\u05d4 \u05de\u05e2\u05dc <bdi>MA20</bdi> (725.76)<br>\u2713 <bdi>MA10</bdi> \u05e2\u05d5\u05dc\u05d4 (\u05dc\u05e4\u05e0\u05d9 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd 742.05, \u05d4\u05d9\u05d5\u05dd 762.16)<br><span style='color:#888'>\u05dc\u05e2\u05d9\u05d5\u05df: <bdi>MA50</bdi> 787.27 \u00b7 <bdi>MA10</bdi> \u05de\u05e2\u05dc <bdi>MA50</bdi>: \u05dc\u05d0</span>",
       "3_macd": "MACD 9.41 \u05de\u05d5\u05dc Signal -9.69 (\u05de\u05e2\u05dc\u05d9\u05d5: \u05db\u05df)<br>\u05d4\u05d9\u05e1\u05d8\u05d5\u05d2\u05e8\u05de\u05d4 19.10, \u05e2\u05d5\u05dc\u05d4 \u05d9\u05d5\u05de\u05d9\u05d9\u05dd \u05d1\u05e8\u05e6\u05d9\u05e4\u05d5\u05ea: \u05dc\u05d0",
       "4_rsi": "\u05e2\u05e8\u05da 54.1, \u05e2\u05d5\u05dc\u05d4: \u05dc\u05d0<br><bdi>Bullish Divergence</bdi>: \u05dc\u05d0",
-      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.69</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.43 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
+      "5_volume": "\u05d9\u05d5\u05dd \u05e2\u05dc\u05d9\u05d9\u05d4: \u05dc\u05d0 \u00b7 \u05de\u05d7\u05d6\u05d5\u05e8 \u05e2\u05dc\u05d9\u05d5\u05ea \u05d2\u05d5\u05d1\u05e8 \u05e2\u05dc \u05d9\u05e8\u05d9\u05d3\u05d5\u05ea: \u05db\u05df<br>RVOL \u05d4\u05d9\u05d5\u05dd: <b>0.72</b> (\u05e1\u05e3 1.5, \u05e8\u05e6\u05e4\u05d4 1.1)<br>RVOL 5 \u05d9\u05de\u05d9\u05dd: 1.44 (\u05dc\u05e2\u05d9\u05d5\u05df \u05d1\u05dc\u05d1\u05d3)",
       "6_volume_profile": "<bdi>POC</bdi>: <b>931.44</b><br>\u05e1\u05d2\u05d9\u05e8\u05d4 800.00, 14.1% \u05de\u05ea\u05d7\u05ea \u05dc-POC"
     },
     "poc": 931.44,
@@ -6876,6 +7425,14 @@
       "stop": 651.77,
       "risk_pct": 22.7
     },
+    "spy": {
+      "ok": false,
+      "close": 731.48,
+      "ma200": 736.18,
+      "gap_pct": -0.64,
+      "date": "2026-12-21",
+      "error": null
+    },
     "reliability": {
       "ticker": "MU",
       "variant": "IMPROVED",
@@ -6902,7 +7459,6 @@
       "median_excess_20d_%": -0.88,
       "beat_spy_20d_%": 47.1,
       "n_raw_signal_days": 51
-    },
-    "rs": 97
+    }
   }
 ]

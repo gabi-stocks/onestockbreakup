@@ -78,3 +78,6 @@ date,system,ticker,setup,timing,rs,gate,close,earnings_in_window
 2026-12-17,reversal,ZBRA,early,,,,323.18,
 2026-12-21,reversal,AAPL,early,on_time,77,caution,342.01,False
 2026-12-21,reversal,CVX,early,on_time,66,caution,204.29,False
+2026-12-21,reversal,VST,trigger,late,,closed,148.9,False
+2026-12-21,reversal,ZIM,trigger,late,,closed,33.12,False
+2026-12-21,reversal,LUNR,trigger,late,,closed,11.2,False
