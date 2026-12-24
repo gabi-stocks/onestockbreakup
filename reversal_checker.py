@@ -43,6 +43,8 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
+import market_data as md
+
 # ---------------- Config (via env / GitHub Secrets) ----------------
 TICKERS = [t.strip().upper() for t in os.environ.get("TICKERS", "ORCL").split(",") if t.strip()]
 PERIOD = "1y"
@@ -492,6 +494,15 @@ def analyze(ticker, morning=False, market_ok=True):
             pass
         ctx = intraday_context(ticker)
 
+    # Every stock must end on the last completed session (SESSION). Yahoo's
+    # daily candle can lag by hours for some stocks; then take that day's
+    # candle from the intraday chart, or mark the stock as stale.
+    df, data_status = md.ensure_latest_bar(ticker, df, SESSION)
+    if data_status == "filled":
+        print(f"{ticker}: {SESSION} candle taken from intraday data")
+    elif data_status == "stale":
+        print(f"WARNING: {ticker}: no {SESSION} close, last close is {df.index[-1].date()}")
+
     close, high, low, vol, op = df["Close"], df["High"], df["Low"], df["Volume"], df["Open"]
     last_close = float(close.iloc[-1])
 
@@ -635,6 +646,8 @@ def analyze(ticker, morning=False, market_ok=True):
     return {
         "ticker": ticker,
         "date": df.index[-1].strftime("%Y-%m-%d"),
+        "session": str(SESSION) if SESSION else None,
+        "data_status": data_status,
         "close": round(last_close, 2),
         "rsi": round(rsi_now, 1),
         "confirmed": n_conf,
@@ -749,6 +762,36 @@ def gate_html(gate):
     return (f"<div style='background:{colors[0]};color:{colors[1]};border-radius:8px;padding:10px 12px;"
             f"margin:0 0 12px;font-size:15px'><b>מצב השוק: {GATE_HE.get(state, state)}</b> · {reasons}"
             f"{breadth}{stale}</div>")
+
+
+def stale_text(r):
+    """Hebrew warning when the stock's last close isn't from the last session."""
+    if r.get("data_status") != "stale":
+        return None
+    return (f"השער האחרון הוא מ-{_dmy(r.get('date'))} ולא מיום המסחר האחרון "
+            f"({_dmy(r.get('session'))}), כי מקור הנתונים עוד לא עדכן את המניה הזו. "
+            f"הפרמטרים מחושבים לפי השער הישן.")
+
+
+def _session_line(results):
+    ok = [r for r in results if "error" not in r]
+    stale = [r["ticker"] for r in ok if r.get("data_status") == "stale"]
+    filled = [r["ticker"] for r in ok if r.get("data_status") == "filled"]
+    line = f"Last session: {SESSION}"
+    if filled:
+        line += f" | candle from intraday data: {', '.join(filled)}"
+    if stale:
+        line += f" | STALE (no {SESSION} close): {', '.join(stale)}"
+    return line + "\n\n"
+
+
+def stale_summary_html(results):
+    stale = [r["ticker"] for r in results if "error" not in r and r.get("data_status") == "stale"]
+    if not stale:
+        return ""
+    return (f"<div style='background:#fdecea;color:#8a1c12;border-radius:8px;padding:8px 10px;"
+            f"margin:0 0 12px;font-size:14px'>⚠️ <b>שער לא עדכני</b> אצל {len(stale)} מניות: "
+            f"{', '.join(stale)}. מקור הנתונים עוד לא עדכן אותן ליום המסחר האחרון.</div>")
 
 
 def _dmy(iso):
@@ -869,6 +912,9 @@ def render(r):
         "6_volume_profile": "6. Volume Profile POC",
     }
     lines = [f"## {r['ticker']}  ({r['date']})  close={r['close']}  RSI={r['rsi']}{r['context']}"]
+    st = stale_text(r)
+    if st:
+        lines.append(f"  [⚠️ שער לא עדכני] {st}")
     tier, rel_detail = reliability_label(r.get("reliability"))
     lines.append(f"  [אמינות היסטורית: {tier}] {rel_detail}")
     rst, _weak = rs_text(r)
@@ -985,6 +1031,9 @@ def render_html(r):
         banner_txt = f"אין כניסה: להמתין לאישור ({r['confirmed']}/6 בלבד)"
 
     strips = ""
+    st = stale_text(r)
+    if st:
+        strips += _strip("#fdecea", "#f5c6c1", "#8a1c12", f"⚠️ <b>שער לא עדכני.</b> {st}")
     if tier:
         colors = {"strong": ("#e8f5e9", "#c8e6c9", "#1a4d1a"),
                   "regular": ("#fff7e6", "#f1e3c4", "#7a5900")}.get(tier, ("#f4f4f4", "#e2e2e2", "#444"))
@@ -1073,7 +1122,7 @@ def render_html(r):
     """
 
 
-def build_html(results, mode_he, gate=None, spy=None):
+def build_html(results, mode_he, gate=None, spy=None, all_results=None):
     body = "".join(render_html(r) for r in results)
     from zoneinfo import ZoneInfo
     _il = datetime.now(ZoneInfo("Asia/Jerusalem"))
@@ -1112,6 +1161,7 @@ def build_html(results, mode_he, gate=None, spy=None):
     <div style="color:#666;margin:0 0 12px;font-size:14px">{stamp} · {mode_he}</div>
     <div style="background:{'#fff4e5' if (spy or {}).get('ok') is not True else '#f0f9f0'};border-radius:8px;padding:8px 10px;margin:0 0 12px;font-size:14px">📊 <b>מצב השוק הכללי:</b> {spy_text_he(spy)}</div>
     {gate_html(gate)}
+    {stale_summary_html(all_results or [])}
     {body}
     {legend}
     <div style="color:#999;font-size:12px;margin:12px 0">כלי ניתוח אוטומטי. ✓ = הפרמטר תומך בהיפוך, ✗ = עדיין לא.</div>
@@ -1131,8 +1181,14 @@ def qualifies_for_email(r):
             or r.get("confirmed", 0) >= EMAIL_MIN_CONFIRMED)
 
 
+SESSION = None     # last completed US session, set in main()
+
+
 def main():
+    global SESSION
     tickers = load_tickers()
+    SESSION = md.latest_completed_session()
+    print(f"Last completed session: {SESSION}")
     spy = fetch_spy_status()
     market_ok = spy["ok"]
     print(f"SPY vs 200d MA: {spy}")
@@ -1175,7 +1231,8 @@ def main():
             f"BUY_TRIGGER, EARLY ALERT or >= {EMAIL_MIN_CONFIRMED}/6 confirmed, {len(shown)}/{len(results)} tickers)\n"
             + (f"SPY vs 200d MA: {spy['gap_pct']:+.2f}% (close {spy['close']}, MA200 {spy['ma200']}, {spy['date']})"
                if spy["ok"] is not None else "SPY vs 200d MA: no SPY data")
-            + (" -- blocks triggers\n\n" if REQUIRE_MARKET_REGIME else " -- info only, not blocking\n\n")
+            + (" -- blocks triggers\n" if REQUIRE_MARKET_REGIME else " -- info only, not blocking\n")
+            + _session_line(results)
             + ("\n".join(render(r) for r in shown) if shown
                else "אף מניה לא עמדה היום בתנאי הסינון (טריגר מלא, התראה מוקדמת או "
                     f"{EMAIL_MIN_CONFIRMED}/6 לפחות).\n"))
@@ -1190,7 +1247,7 @@ def main():
         json.dump(results, f, indent=2, default=str)  # full, unfiltered, for the record
 
     mode_he = "בוקר (עד סגירה מלאה אחרונה)" if MORNING_MODE else "סוף יום"
-    html = build_html(shown, mode_he, gate, spy)
+    html = build_html(shown, mode_he, gate, spy, all_results=results)
     if not MORNING_MODE:          # log only full-candle (scheduled after-close) runs
         log_signals(shown, gate)
     with open(os.path.join(REPORT_DIR, "latest.html"), "w") as f:

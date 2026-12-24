@@ -24,6 +24,8 @@ from zoneinfo import ZoneInfo
 
 import yfinance as yf
 
+import market_data as md
+
 TICKERS_FILE = "tickers.txt"
 REPORT_DIR = "reports"
 MA_LEN = 150
@@ -42,15 +44,20 @@ def load_tickers():
     return out
 
 
+SESSION = None     # last completed US session, set in main()
+
+
 def completed_bars(symbol):
-    """Daily bars, dropping today's bar if the US session hasn't closed yet."""
+    """Daily bars up to the last completed session. If Yahoo's daily candle
+    for that day is still missing, it is taken from the intraday chart; if
+    that fails too, the stock is marked stale. Returns (df, data_status)."""
     df = yf.Ticker(symbol).history(period="2y", interval="1d", auto_adjust=False)
     df = df.dropna(subset=["Close"])
     now_et = datetime.now(ET)
     if len(df) and df.index[-1].date() == now_et.date():
         if (now_et.hour, now_et.minute) < (16, 30):
             df = df.iloc[:-1]
-    return df
+    return md.ensure_latest_bar(symbol, df, SESSION)
 
 
 def d(iso):
@@ -59,7 +66,7 @@ def d(iso):
 
 
 def analyze(sym):
-    df = completed_bars(sym)
+    df, data_status = completed_bars(sym)
     need = MA_LEN + max(CROSS_LOOKBACK, RISE_LOOKBACK) + 1
     if len(df) < need:
         raise ValueError(f"only {len(df)} bars (need {need})")
@@ -84,6 +91,7 @@ def analyze(sym):
     return {
         "ticker": sym,
         "date": df.index[-1].date().isoformat(),
+        "data_status": data_status,
         "close": round(c, 2),
         "ma150": round(m, 2),
         "dist_pct": round(dist_pct, 2),
@@ -95,6 +103,9 @@ def analyze(sym):
 
 
 def main():
+    global SESSION
+    SESSION = md.latest_completed_session()
+    print(f"Last completed session: {SESSION}")
     os.makedirs(REPORT_DIR, exist_ok=True)
     generated = datetime.now(ZoneInfo("Asia/Jerusalem"))
     rows, errors = [], []
@@ -111,6 +122,7 @@ def main():
             "ma_len": MA_LEN, "cross_lookback_days": CROSS_LOOKBACK,
             "approach_pct": APPROACH_PCT, "rise_lookback_days": RISE_LOOKBACK,
         },
+        "session": str(SESSION) if SESSION else None,
         "rows": rows,
         "errors": errors,
     }
@@ -119,7 +131,7 @@ def main():
 
     crossed = sorted([r for r in rows if r["status"] == "crossed_up"], key=lambda r: r["cross_date"], reverse=True)
     near = sorted([r for r in rows if r["status"] == "approaching_up"], key=lambda r: r["dist_pct"], reverse=True)
-    last_date = max((r["date"] for r in rows), default=None)
+    last_date = str(SESSION) if SESSION else max((r["date"] for r in rows), default=None)
 
     def slope(r):
         s = r["ma150_slope_pct"]
@@ -133,6 +145,11 @@ def main():
         f"- עברה מלמטה: סגירה מעל ממוצע 150, אחרי סגירה מתחתיו באחד מ-{CROSS_LOOKBACK} ימי המסחר הקודמים.",
         f"- מתקרבת בעלייה: סגירה עד {APPROACH_PCT:g}% מתחת לממוצע 150, והמחיר עלה ב-{RISE_LOOKBACK} ימי המסחר האחרונים.",
         f"- נבדקו {len(rows)} סימולים; שגיאות: {len(errors)}",
+    ]
+    stale = [r["ticker"] for r in rows if r.get("data_status") == "stale"]
+    if stale:
+        L.append(f"- ⚠️ שער לא עדכני (אין סגירה מ-{d(str(SESSION))}, החישוב לפי השער הקודם): {', '.join(stale)}")
+    L += [
         "",
         "## עברו את ממוצע 150 מלמטה",
         "",
