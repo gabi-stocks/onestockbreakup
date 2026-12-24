@@ -21,7 +21,9 @@ flatters results (delisted losers are missing) - read backtests with that in min
 """
 
 import time
+from datetime import datetime
 from io import StringIO
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -124,6 +126,158 @@ def trim_incomplete_tail(hist, cols, min_coverage=0.8):
         return hist, []
     trimmed = {f: (df.loc[:last_ok] if not df.empty else df) for f, df in hist.items()}
     return trimmed, dropped
+
+
+# ------------------------------------------------- latest session per stock
+ET = ZoneInfo("America/New_York")
+_OHLCV = ("Open", "High", "Low", "Close", "Volume")
+
+
+def _after_close(now):
+    return (now.hour, now.minute) >= (16, 5)
+
+
+def latest_completed_session(index_ticker="SPY"):
+    """Date (New York) of the last US session that has already closed.
+
+    Read from SPY's 5-minute bars, which appear during the session, while
+    Yahoo's DAILY candle of some stocks can stay missing for hours after the
+    close (24.12.2026: 34 of 78 watchlist stocks still showed 22.12 at 04:38
+    Israel time). Falls back to SPY's daily bars. None if both fail."""
+    now = datetime.now(ET)
+    for interval, period in (("5m", "5d"), ("1d", "1mo")):
+        try:
+            h = yf.Ticker(index_ticker).history(period=period, interval=interval,
+                                                auto_adjust=False).dropna(subset=["Close"])
+            if h.empty:
+                continue
+            idx = h.index.tz_convert(ET) if h.index.tz is not None else h.index
+            dates = sorted(set(idx.date))
+            if dates[-1] == now.date() and not _after_close(now):
+                dates = dates[:-1]
+            if dates:
+                return dates[-1]
+        except Exception as e:
+            print(f"[session] {index_ticker} {interval} failed: {e}")
+    return None
+
+
+def _as_et_date(x):
+    if isinstance(x, (int, float)):
+        return datetime.fromtimestamp(int(x), ET).date()
+    if hasattr(x, "tz_convert"):
+        return x.tz_convert(ET).date()
+    if hasattr(x, "date"):
+        return x.date()
+    return None
+
+
+def session_bar(symbol, session):
+    """One daily candle (dict Open/High/Low/Close/Volume) for `session`, built
+    from Yahoo's intraday chart when the daily candle is still missing.
+    Close, High, Low and Volume are taken from the chart's official
+    regular-session values when they refer to that day; otherwise from the
+    5-minute bars (their volume sum can be a little below the official one).
+    None when the intraday chart has no bars for that day."""
+    t = yf.Ticker(symbol)
+    h = t.history(period="5d", interval="5m", auto_adjust=False).dropna(subset=["Close"])
+    if h.empty:
+        return None
+    idx = h.index.tz_convert(ET) if h.index.tz is not None else h.index
+    day = h[idx.date == session]
+    if day.empty:
+        return None
+    bar = {"Open": float(day["Open"].iloc[0]), "High": float(day["High"].max()),
+           "Low": float(day["Low"].min()), "Close": float(day["Close"].iloc[-1]),
+           "Volume": float(day["Volume"].sum())}
+    try:
+        meta = t.history_metadata or {}
+        if meta.get("regularMarketPrice") and _as_et_date(meta.get("regularMarketTime")) == session:
+            bar["Close"] = float(meta["regularMarketPrice"])
+            if meta.get("regularMarketDayHigh"):
+                bar["High"] = max(float(meta["regularMarketDayHigh"]), bar["Close"])
+            if meta.get("regularMarketDayLow"):
+                bar["Low"] = min(float(meta["regularMarketDayLow"]), bar["Close"])
+            if meta.get("regularMarketVolume"):
+                bar["Volume"] = float(meta["regularMarketVolume"])
+    except Exception as e:
+        print(f"[session] {symbol} chart meta unreadable: {e}")
+    if any(not np.isfinite(v) for v in bar.values()) or bar["Close"] <= 0:
+        return None
+    return bar
+
+
+def ensure_latest_bar(symbol, df, session):
+    """Makes sure a daily-bar DataFrame (one ticker, from Ticker.history)
+    ends on `session`. Returns (df, status):
+      ok      - the daily candle of `session` is there
+      filled  - it was missing; added from the intraday chart (session_bar)
+      stale   - still missing; df unchanged, its last close is older
+      unknown - the session date itself couldn't be determined"""
+    if session is None or df is None or df.empty:
+        return df, "unknown"
+    if df.index[-1].date() >= session:
+        return df, "ok"
+    try:
+        bar = session_bar(symbol, session)
+    except Exception as e:
+        print(f"[session] {symbol} intraday fetch failed: {e}")
+        bar = None
+    if not bar:
+        return df, "stale"
+    ts = pd.Timestamp(session)
+    if df.index.tz is not None:
+        ts = ts.tz_localize(df.index.tz)
+    row = {}
+    for c in df.columns:
+        if c in bar:
+            row[c] = bar[c]
+        elif c == "Adj Close":
+            row[c] = bar["Close"]
+        else:                       # Dividends / Stock Splits / Capital Gains
+            row[c] = 0.0
+    new = pd.DataFrame([row], index=pd.DatetimeIndex([ts], name=df.index.name))
+    return pd.concat([df, new]), "filled"
+
+
+def missing_on(close, tickers, session):
+    """Tickers without a close price on `session` in a wide Close frame."""
+    ts = [i for i in close.index if i.date() == session]
+    if not ts:
+        return [t for t in tickers if t in close.columns]
+    row = close.loc[ts[-1]]
+    return [t for t in tickers if t in close.columns and pd.isna(row.get(t))]
+
+
+def fill_session(hist, tickers, session):
+    """Adds the `session` candle, from the intraday chart, for every ticker in
+    `tickers` that has no close on that day in the wide frames of
+    bulk_history(). Returns (hist, filled, still_missing)."""
+    filled, still = [], []
+    ts = [i for i in hist["Close"].index if i.date() == session]
+    if ts:
+        key = ts[-1]
+    else:
+        tz = hist["Close"].index.tz
+        key = pd.Timestamp(session).tz_localize(tz) if tz is not None else pd.Timestamp(session)
+        for f in _OHLCV:
+            if not hist[f].empty:
+                hist[f].loc[key] = np.nan
+                hist[f] = hist[f].sort_index()
+    for t in tickers:
+        try:
+            bar = session_bar(t, session)
+        except Exception as e:
+            print(f"[session] {t} intraday fetch failed: {e}")
+            bar = None
+        if not bar:
+            still.append(t)
+            continue
+        for f in _OHLCV:
+            if t in hist[f].columns:
+                hist[f].loc[key, t] = bar[f]
+        filled.append(t)
+    return hist, filled, still
 
 
 # ------------------------------------------------------------- RS rating
