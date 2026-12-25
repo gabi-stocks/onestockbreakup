@@ -101,7 +101,11 @@ NOISE = re.compile(
     re.I)
 # Opinion, price-prediction, fund-holding and law-firm-advert headlines (title only).
 OPINION = re.compile(
-    r"\?\s*$|\b(price (prediction|forecast)|stock forecast|(weekly|technical) (forecast|outlook|analysis)|predict\w*|"
+    r"\?\s*$|^(how|why|what|which|here'?s|is|are|can|should|could|\d+ (\w+ )?(stocks?|reasons?|numbers?|things|dividend))\b|"
+    r"\b(jim cramer|form 4|weekly (recap|roundup|summary)|week in review|need to know|reasons? to|poised to|positioned to|"
+    r"(stock )?price,? (and |& )?forecast|12-month price target|outpaces? (the )?(stock )?market|(stock )?market (gains|upswing)|"
+    r"dividend (stocks?|income)|best[- ]performing|options trad\w*|faruqi|bfa law|class action (reminder|deadline)|"
+    r"(deadline|action) (reminder|alert)|still looks?|rating (upgrade|downgrade)\)|price (prediction|forecast)|stock forecast|(weekly|technical) (forecast|outlook|analysis)|predict\w*|"
     r"fair value|intrinsic value|(under|over)valued|(fully|already|still) (priced|valued)|priced in|valuation|mispriced|"
     r"looks? (cheap|expensive|fully|fairly|reasonable)|(bull|bear) (case|thesis)|thesis|buy, sell,? or hold|time to buy|"
     r"buy the dip|fire sale|wall street (pros?|analysts?|expects?)|what to (expect|know|watch)|"
@@ -133,7 +137,7 @@ WORD_TICKERS = {"ARM", "FLEX", "NOW", "ODD", "COIN", "HOOD", "MP", "MU", "LEN", 
                 "LEU", "CEG", "NNE", "CRL", "GEV"}
 # Hebrew headlines: the company name as a whole word (with a prefix letter), and for
 # Teva not the phrases where it simply means "nature".
-HE_NOT_COMPANY = {"TEVA": r"(שמור\w+|אסו\w+|מוצרי|חובבי|אוצרות|איתני|משאבי|כוחות|חוקי|ערכי|רשות) טבע"}
+HE_NOT_COMPANY = {"ZIM": r"(רני|רמי|קניוני|מרכזי|קבוצת) צים", "TEVA": r"(שמור\w+|אסו\w+|מוצרי|חובבי|אוצרות|איתני|משאבי|כוחות|חוקי|ערכי|רשות) טבע"}
 
 
 def is_about(t, name, title, hebrew=False):
@@ -612,10 +616,9 @@ def collect_ticker(t, info, since):
     picked = []
     for it in raw:
         hebrew = bool(re.search(r"[֐-׿]", it["title"]))
-        text = f'{it["title"]} {it.get("summary", "")}'
         if not is_about(t, name, it["title"], hebrew) or OPINION.search(it["title"]):
             continue  # not about this company, or opinion rather than news
-        cat = classify(text, hebrew=hebrew)
+        cat = classify(it["title"], hebrew=hebrew)  # the headline itself, not a passing word in the summary
         if cat:
             it["cat"], it["hebrew"] = cat, hebrew
             picked.append(it)
