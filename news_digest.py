@@ -20,6 +20,7 @@ Analysis tooling, not investment advice.
 
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -49,6 +50,8 @@ SEC_UA = f"onestockbreakup news digest {os.environ.get('SEC_CONTACT_EMAIL', '')}
 TRANSLATE = os.environ.get("TRANSLATE", "true").lower() == "true"
 MAX_ITEMS_PER_TICKER = int(os.environ.get("MAX_ITEMS_PER_TICKER", "4"))
 EARNINGS_AHEAD_DAYS = 7
+MAX_WINDOW_DAYS = 5
+PREV_NEWS = os.path.join("reports", "news_latest.json")
 SCANNER_REPORT = os.path.join("reports", "latest.md")
 
 # Israeli / Israel-linked companies -> Hebrew name for the Israeli press search.
@@ -96,6 +99,66 @@ NOISE = re.compile(
      r"magnificent seven stocks|motley|zacks rank|options? (activity|volume)|unusual options|"
      r"(stock|shares) (is|are) (up|down|soaring|sinking|jumping|falling|sliding|rising|climbing|tumbling)( today)?$)",
     re.I)
+# Opinion, price-prediction, fund-holding and law-firm-advert headlines (title only).
+OPINION = re.compile(
+    r"\?\s*$|\b(price (prediction|forecast)|stock forecast|(weekly|technical) (forecast|outlook|analysis)|predict\w*|"
+    r"fair value|intrinsic value|(under|over)valued|(fully|already|still) (priced|valued)|priced in|valuation|mispriced|"
+    r"looks? (cheap|expensive|fully|fairly|reasonable)|(bull|bear) (case|thesis)|thesis|buy, sell,? or hold|time to buy|"
+    r"buy the dip|fire sale|wall street (pros?|analysts?|expects?)|what to (expect|know|watch)|"
+    r"earnings (preview|date|call transcript)|call transcript|ahead of (q[1-4]|earnings)|bull and bear of the day|"
+    r"since (its )?last earnings|here'?s (why|what|how)|(back )?in (focus|the spotlight)|"
+    r"(acquired|bought|purchased|sold) by [\w .&,]+ (llc|lp|llp|inc|ltd|advisors?|management|capital|partners)|shares (acquired|bought|purchased|sold) by|(acquires?|buys?|purchases?|sells?|sold) [\d,]+ shares|"
+    r"(raises?|lowers?|trims?|boosts?|cuts?|has \$[\d.,]+ \w+) (its )?(stake|holdings?|position)s? in|"
+    r"(investor|shareholder) (alert|notice|reminder)|law (firm|offices)|lead plaintiff|"
+    r"(investors|shareholders) (with|who) (\w+ )?(losses|lost)|opportunity to lead|pomerantz|rosen law|kessler topaz|"
+    r"levi & korsinsky|bragar|hagens berman)\b", re.I)
+
+# How each company is named in headlines. Case-sensitive on purpose: "Arm" / "Flex"
+# are also ordinary words, so those two need a company-like context.
+COMPANY_RE = {
+    "ARM": r"Arm (Holdings|[Ss]tocks?|[Ss]hares|CEO|CFO|chips?|earnings|revenue)|SoftBank.{0,30}\bArm\b",
+    "FLEX": r"Flex (Ltd|[Ss]tocks?|[Ss]hares|CEO|CFO|[Ss]pin-?[Oo]ff|earnings|revenue)",
+    "GEHC": r"GE Health[Cc]are", "GEV": r"GE Vernova", "TEM": r"Tempus", "AMSC": r"American Superconductor",
+    "IBM": r"IBM|International Business Machines", "QBTS": r"D-?[ ]?Wave", "CEG": r"Constellation( Energy)?",
+    "ASTS": r"AST SpaceMobile", "ROK": r"Rockwell Automation", "DKS": r"D(ick|ICK)['’]?[Ss]( Sporting)?",
+    "CRL": r"Charles River Lab", "GOOGL": r"Alphabet|Google", "LEU": r"Centrus", "NOW": r"ServiceNow",
+    "SPCX": r"SpaceX|Space Exploration Tech", "LUNR": r"Intuitive Machines", "CHKP": r"Check Point",
+    "ZBRA": r"Zebra Tech", "JPM": r"JP ?Morgan", "NNE": r"N(ano|ANO) N(uclear|UCLEAR)", "PANW": r"Palo Alto",
+    "TSEM": r"Tower Semi", "MP": r"MP Materials", "DAL": r"Delta Air|Delta (stock|shares|CEO)", "IESC": r"IES Holdings",
+    "ODD": r"Oddity", "RKLB": r"Rocket Lab", "AMZN": r"Amazon|AWS", "KKR": r"KKR", "SLGL": r"Sol-Gel",
+    "CHWY": r"Chewy", "TEVA": r"Teva|TEVA", "ESLT": r"Elbit",
+}
+# Symbols that are also words or common abbreviations: accepted only as (T), $T or EXCHANGE:T.
+WORD_TICKERS = {"ARM", "FLEX", "NOW", "ODD", "COIN", "HOOD", "MP", "MU", "LEN", "DAL", "TEM", "TER", "ROK", "AER",
+                "LEU", "CEG", "NNE", "CRL", "GEV"}
+# Hebrew headlines: the company name as a whole word (with a prefix letter), and for
+# Teva not the phrases where it simply means "nature".
+HE_NOT_COMPANY = {"TEVA": r"(שמור\w+|אסו\w+|מוצרי|חובבי|אוצרות|איתני|משאבי|כוחות|חוקי|ערכי|רשות) טבע"}
+
+
+def is_about(t, name, title, hebrew=False):
+    """Does the headline itself name the company?"""
+    if hebrew:
+        he = ISRAELI.get(t)
+        norm = title.replace("׳", "'").replace("’", "'")
+        if he and re.search(rf"(?<![א-ת])[ושבלמ]?{re.escape(he)}(?![א-ת])", norm):
+            bad = HE_NOT_COMPANY.get(t)
+            return not (bad and re.search(bad, norm))
+        return bool(re.search(rf"\b{re.escape(t)}\b", title)) and t not in WORD_TICKERS
+    if re.search(rf"(\(|\$|:\s?){re.escape(t)}\b", title):
+        return True
+    if t not in WORD_TICKERS and re.search(rf"\b{re.escape(t)}\b", title):
+        return True
+    if t in COMPANY_RE:
+        return bool(re.search(rf"\b({COMPANY_RE[t]})", title))
+    words = (name or "").split()
+    if not words:
+        return False
+    # A long first word is distinctive enough ("Regeneron"); a short one needs the second too.
+    brand = words[0] if len(words[0]) >= 5 or len(words) == 1 else " ".join(words[:2])
+    return bool(re.search(rf"\b{re.escape(brand)}\b", title, re.I))
+
+
 FORWARD = re.compile(
     r"\b(will|to (acquire|buy|report|present|vote|host|announce|launch|close)|plans?|expect(s|ed)?|scheduled|set to|"
     r"pending|proposed|upcoming|agrees? to|could|may|nears?|in talks|consider\w*|weighs?|eyes|seeks?|aims?|"
@@ -129,6 +192,8 @@ ITEMS_8K = {"1.01": ("הסכם מהותי חדש", "contracts"), "1.02": ("סי�
             "7.01": ("גילוי לציבור (מצגת או הודעה)", None), "8.01": ("אירוע אחר", None)}
 # Items that alone are not worth a line (exhibits / generic) unless combined.
 ITEMS_8K_MINOR = {"9.01", "7.01", "8.01", "5.07"}
+
+BANKS = {"JPM", "BAC", "C", "WFC", "GS", "MS", "USB", "RY", "TD", "BMO", "BNS", "UBS", "BCS", "HSBC"}
 
 # Sector / macro scans: (Hebrew label, Google News query, required regex, symbols it may affect)
 SECTORS = [
@@ -198,6 +263,24 @@ def fmt_day(d):
 
 
 def window_start(now_il):
+    """Back to the previous published run, so nothing falls between runs (they are
+    not daily). Never shorter than base_window(), never longer than MAX_WINDOW_DAYS."""
+    base = base_window(now_il)
+    try:
+        with open(PREV_NEWS, encoding="utf-8") as fh:
+            prev = datetime.fromisoformat(json.load(fh)["generated"]).astimezone(timezone.utc)
+    except (OSError, ValueError, KeyError, TypeError):
+        return base
+    oldest = (now_il - timedelta(days=MAX_WINDOW_DAYS)).astimezone(timezone.utc)
+    return max(min(base, prev), oldest)
+
+
+def when_days(since):
+    """Google News 'when:' value (whole days) that covers the window."""
+    return max(1, math.ceil((datetime.now(timezone.utc) - since).total_seconds() / 86400))
+
+
+def base_window(now_il):
     """24h back to ~09:00 yesterday; on Sunday and Monday, since Friday's US close."""
     if now_il.weekday() in (6, 0):  # Sunday, Monday
         days_back = 2 if now_il.weekday() == 6 else 3
@@ -294,10 +377,25 @@ def google_news(query, since, lang="en"):
     return out
 
 
-def sec_filings(ticker, since):
+def is_bank(ticker, info):
+    return ticker in BANKS or str((info or {}).get("industry") or "").startswith("Banks")
+
+
+def routine_prospectus(form, bank):
+    """Prospectuses that say nothing material about the company.
+    424B3/424B8 only update an existing prospectus; S-3ASR is an automatic shelf with
+    no sale yet. Banks also file dozens of 424B2 a day for structured notes sold to
+    clients, and keep a shelf open permanently."""
+    if form.startswith(("424B3", "424B8", "S-3ASR")):
+        return True
+    return bank and form.startswith(("424B2", "S-3", "F-3"))
+
+
+def sec_filings(ticker, since, bank=False):
     url = ("https://www.sec.gov/cgi-bin/browse-edgar?" + urllib.parse.urlencode(
-        {"action": "getcompany", "CIK": ticker, "type": "", "dateb": "", "owner": "include",
-         "count": "40", "output": "atom"}))
+        # A bank's note prospectuses fill the whole list and hide its 8-Ks, so ask for those directly.
+        {"action": "getcompany", "CIK": ticker, "type": "8-K" if bank else "", "dateb": "", "owner": "include",
+         "count": "100", "output": "atom"}))
     out = []
     try:
         raw = http_get(url, ua=SEC_UA)
@@ -310,7 +408,7 @@ def sec_filings(ticker, since):
     for e in root.findall("a:entry", ns):
         cat = e.find("a:category", ns)
         form = (cat.get("term") if cat is not None else "") or ""
-        if not SEC_FORMS.match(form):
+        if not SEC_FORMS.match(form) or routine_prospectus(form, bank):
             continue
         upd = e.findtext("a:updated", default="", namespaces=ns)
         try:
@@ -337,7 +435,10 @@ def sec_filings(ticker, since):
             cat_key = "mna" if "13D" in form else "capital"
         out.append({"title_he": text, "title": "", "summary": "", "publisher": "SEC EDGAR", "link": link,
                     "dt": dt, "via": "רשות ניירות הערך האמריקאית", "cat": cat_key, "official": True,
-                    "items": items})
+                    "items": items, "form": form})
+    # Three or more 424B2 in one window is a note programme, not a one-off offering.
+    if sum(o["form"].startswith("424B2") for o in out) >= 3:
+        out = [o for o in out if not o["form"].startswith("424B2")]
     return out
 
 
@@ -491,8 +592,10 @@ def should_run_now():
         return True
     sched = os.environ.get("SCHEDULE", "")
     offset_h = int(datetime.now(IL).utcoffset().total_seconds() // 3600)
-    expected = "10 6 * * *" if offset_h == 3 else "10 7 * * *"
-    if sched != expected:
+    # Compare the UTC hour only: the day-of-week part of the cron may change freely.
+    parts = sched.split()
+    expected_hour = "6" if offset_h == 3 else "7"
+    if len(parts) >= 2 and parts[1] != expected_hour:
         print(f"Skipping: schedule '{sched}' is not the Israel-09:10 slot today (offset +{offset_h}).")
         return False
     return True
@@ -500,23 +603,23 @@ def should_run_now():
 
 def collect_ticker(t, info, since):
     name = clean_company_name(info.get("shortName") or info.get("longName") or "")
+    days = when_days(since)
     raw = yahoo_news(t, since)
-    q = f'"{name}" ({t} OR stock OR shares) when:2d' if name else f"{t} stock when:2d"
+    q = f'"{name}" ({t} OR stock OR shares) when:{days}d' if name else f"{t} stock when:{days}d"
     raw += google_news(q, since)
     if t in ISRAELI:
-        raw += google_news(f'"{ISRAELI[t]}" {IL_SITES} when:2d', since, lang="he")
+        raw += google_news(f'"{ISRAELI[t]}" {IL_SITES} when:{days}d', since, lang="he")
     picked = []
     for it in raw:
         hebrew = bool(re.search(r"[֐-׿]", it["title"]))
         text = f'{it["title"]} {it.get("summary", "")}'
-        if not hebrew and name and t not in it["title"].upper() and \
-                not re.search(re.escape(name.split()[0]), text, re.I):
-            continue  # story is not about this company
+        if not is_about(t, name, it["title"], hebrew) or OPINION.search(it["title"]):
+            continue  # not about this company, or opinion rather than news
         cat = classify(text, hebrew=hebrew)
         if cat:
             it["cat"], it["hebrew"] = cat, hebrew
             picked.append(it)
-    picked += sec_filings(t, since)
+    picked += sec_filings(t, since, is_bank(t, info))
     clusters = cluster(picked)
     corroborate_with_sec(clusters)
     for c in clusters:
@@ -619,7 +722,7 @@ def main():
         affected = [s for s in syms if s in present]
         if not affected:
             continue
-        items = [i for i in google_news(q + " when:1d", since)
+        items = [i for i in google_news(q + f" when:{when_days(since)}d", since)
                  if re.search(req, i["title"], re.I) and not NOISE.search(i["title"])]
         for i in items:
             i["cat"] = "other"
