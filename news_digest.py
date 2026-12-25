@@ -51,6 +51,8 @@ TRANSLATE = os.environ.get("TRANSLATE", "true").lower() == "true"
 MAX_ITEMS_PER_TICKER = int(os.environ.get("MAX_ITEMS_PER_TICKER", "4"))
 EARNINGS_AHEAD_DAYS = 7
 MAX_WINDOW_DAYS = 5
+SEND_EMAIL = os.environ.get("SEND_EMAIL", "true").lower() == "true"
+FULL_WINDOW = os.environ.get("FULL_WINDOW", "false").lower() == "true"  # manual run: rebuild all 5 days
 PREV_NEWS = os.path.join("reports", "news_latest.json")
 SCANNER_REPORT = os.path.join("reports", "latest.md")
 
@@ -270,6 +272,8 @@ def window_start(now_il):
     """Back to the previous published run, so nothing falls between runs (they are
     not daily). Never shorter than base_window(), never longer than MAX_WINDOW_DAYS."""
     base = base_window(now_il)
+    if FULL_WINDOW:
+        return (now_il - timedelta(days=MAX_WINDOW_DAYS)).astimezone(timezone.utc)
     try:
         with open(PREV_NEWS, encoding="utf-8") as fh:
             prev = datetime.fromisoformat(json.load(fh)["generated"]).astimezone(timezone.utc)
@@ -805,7 +809,10 @@ def main():
     tr_secs = time.time() - _TR["start"] if _TR["start"] else 0
     print(f"Translation: {tr_secs:.0f}s, google={_TR['google']}, mymemory={_TR['mymemory']}, "
           f"untranslated={_TR['none']}, skipped over budget={_TR['over_budget']}, google_off={_TR['google_off']}")
-    send_email(subject, text_body, body_html)
+    if SEND_EMAIL:
+        send_email(subject, text_body, body_html)
+    else:
+        print("Email is off (SEND_EMAIL=false); only the dashboard file is updated.")
     print(f"Done: {len(with_news)} tickers with news, {len(quiet)} quiet, {len(funds)} funds, failures={FAILURES}")
 
 
