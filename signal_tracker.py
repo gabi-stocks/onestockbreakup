@@ -12,7 +12,9 @@ For each signal: entry = next trading day's open (the signal is known only
 after the close). Returns at 5 / 10 / 20 / 60 trading days to that day's
 close, and "excess" = the same return minus SPY over the same days.
 
-Writes reports/signal_performance.md + .json and emails a short Hebrew summary.
+Writes reports/signal_performance.md + .json. No weekly email.
+A single email per signal type is sent once, when that type reaches
+MILESTONE_N matured independent signals (remembered in reports/milestones.json).
 """
 
 import json
@@ -29,6 +31,8 @@ from mailer import send_email
 REPORT_DIR = "reports"
 HORIZONS = [5, 10, 20, 60]
 MAIN_H = 20
+MILESTONE_N = 30   # matured signals needed before the one-time email
+MILESTONE_FILE = os.path.join(REPORT_DIR, "milestones.json")
 SOURCES = {
     "reversal": os.path.join(REPORT_DIR, "signals.csv"),
     "capitulation": "https://raw.githubusercontent.com/gabi-stocks/capitulation-scanner/main/signals.csv",
@@ -185,29 +189,91 @@ def build_reports(df, grp):
     return "\n".join(lines)
 
 
-def email_html(grp, n_total):
-    rows = ""
-    for name, st in grp:
-        if not st.get("n"):
-            continue
-        color = "#1a7f37" if st["avg_excess"] > 0 else "#c62828"
-        rows += (f"<div style='padding:10px 12px;border-bottom:1px solid #eee'>"
-                 f"<div style='font-size:16px;font-weight:700'>{name}</div>"
-                 f"<div style='font-size:14px;color:#444;margin-top:4px;line-height:1.6'>"
-                 f"{st['n']} אותות · עודף ממוצע על SPY: <b style='color:{color}'>{st['avg_excess']}%</b> · "
-                 f"הכו את SPY: {st['beat_spy_pct']}%</div></div>")
-    if not rows:
-        rows = "<div style='padding:12px'>עדיין אין אותות שעברו 20 ימי מסחר.</div>"
+SETUP_EXPLAIN = {
+    "trigger": "טריגר הוא האות המלא של בודק ההיפוך: כל תנאי הקנייה שלו התקיימו.",
+    "early": "התראה מוקדמת היא אות מקדים של בודק ההיפוך, לפני שכל תנאי הקנייה התקיימו.",
+    "recovery": "אות התאוששות מגיע מסורק ההתאוששות, שמחפש מניות שמתאוששות אחרי ירידה חדה.",
+}
+
+
+def ltr(v):
+    return f"<span dir='ltr'>{v:+.1f}%</span>"
+
+
+def verdict(st):
+    """(headline, what to do) for a group's summary."""
+    good = [st["avg_excess"] > 0, st["median_excess"] > 0, st["beat_spy_pct"] > 50]
+    if all(good):
+        return ("עד עכשיו האות הזה עדיף על SPY",
+                "אפשר להמשיך להשתמש בו, ולבדוק שוב אחרי עוד אותות.")
+    if not any(good):
+        return ("עד עכשיו האות הזה חלש מ-SPY",
+                "לא לקנות לפיו. כדאי להחליט אם לתקן אותו או לכבות אותו.")
+    return ("התוצאה מעורבת",
+            "המדדים לא מצביעים לאותו כיוון. לא להסתמך על האות לבדו, ולהמשיך למדוד.")
+
+
+def milestone_html(name, setup, st, g):
+    col = f"exc_{MAIN_H}"
+    d = g[g["independent"] & g[col].notna()].sort_values(col)
+    head, todo = verdict(st)
+
+    def box(title, body):
+        return ("<div style='background:#fff;border:1px solid #ddd;border-radius:10px;"
+                "padding:12px;margin-bottom:10px;font-size:16px;line-height:1.7'>"
+                f"<div style='font-weight:700;font-size:17px'>{title}</div>{body}</div>")
+
+    def stocks(rows):
+        return "<br>".join(f"<b>{r['ticker']}</b> ({pd.Timestamp(r['date']):%d/%m/%Y}): {ltr(r[col])}"
+                           for _, r in rows.iterrows())
+
     return f"""<!DOCTYPE html><html dir="rtl" lang="he"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"></head>
 <body style="font-family:Arial,sans-serif;background:#f2f2f2;margin:0;padding:8px;direction:rtl;text-align:right">
 <div style="max-width:600px;margin:0 auto">
-<div style="font-size:21px;font-weight:700;margin:4px 0 2px">מעקב אותות שבועי</div>
-<div style="color:#666;margin:0 0 12px;font-size:14px">{n_total} אותות ביומן · אופק {MAIN_H} ימי מסחר מול SPY</div>
-<div style="background:#fff;border:1px solid #ddd;border-radius:10px;overflow:hidden">{rows}</div>
-<div style="color:#777;font-size:13px;margin:12px 0;line-height:1.6">קבוצה עם פחות מ-30 אותות עדיין לא מובהקת.
-אות שווה משהו רק אם העודף הממוצע שלו חיובי לאורך זמן.</div>
+<div style="font-size:21px;font-weight:700;margin:6px 0 12px">{name}: נאספו {st['n']} אותות</div>
+{box(head, todo)}
+{box("התוצאה", f"הכו את SPY: <b>{st['beat_spy_pct']}%</b> מהאותות<br>"
+     f"הפער הממוצע מול SPY: <b>{ltr(st['avg_excess'])}</b><br>"
+     f"הפער החציוני (פחות מושפע ממניה חריגה אחת): <b>{ltr(st['median_excess'])}</b>")}
+{box("תזכורת: מה זה המייל הזה?",
+     f"{SETUP_EXPLAIN.get(setup, '')} המעקב בודק אם מי שהיה קונה כל מניה שקיבלה את האות היה מרוויח יותר "
+     f"מאשר בקניית SPY. לכל אות מניחים קנייה בפתיחה של יום המסחר הבא, ומשווים ל-SPY אחרי {MAIN_H} ימי מסחר. "
+     "זה מבחן על הנייר, בלי עמלות ובלי סטופ.<br>"
+     f"המייל נשלח פעם אחת בלבד לכל סוג אות, כשנאספו {MILESTONE_N} אותות. זה מדגם שאפשר להתחיל להתייחס אליו, לא הוכחה.")}
+{box("החזקות ביותר מול SPY", stocks(d.tail(3).iloc[::-1]))}
+{box("החלשות ביותר מול SPY", stocks(d.head(3)))}
+<div style="color:#777;font-size:13px;line-height:1.6">הפירוט המלא: reports/signal_performance.md במאגר onestockbreakup</div>
 </div></body></html>"""
+
+
+def send_milestones(df):
+    """One email per (system, setup), the first time it has MILESTONE_N
+    matured signals. Returns False if an email was due but failed; it is
+    then not recorded, so next week's run tries again."""
+    sent = {}
+    if os.path.exists(MILESTONE_FILE):
+        with open(MILESTONE_FILE, encoding="utf-8") as f:
+            sent = json.load(f)
+    ok = True
+    for (system, setup), g in df.groupby(["system", "setup"]):
+        key, st = f"{system}/{setup}", summarize(g)
+        if key in sent or st["n"] < MILESTONE_N:
+            continue
+        # mailer.py reports success when the secrets are missing; do not count that
+        if not (os.environ.get("GMAIL_USER") and os.environ.get("GMAIL_APP_PASSWORD")):
+            print(f"{key}: milestone reached but mail secrets are missing")
+            ok = False
+            continue
+        name = f"{SYSTEM_HE.get(system, system)} · {SETUP_HE.get(setup, setup)}"
+        if send_email(f"סיכום אמינות: {name} ({st['n']} אותות)", "ראה גרסת HTML",
+                      html_body=milestone_html(name, setup, st, g)):
+            sent[key] = {"date": str(pd.Timestamp.now().date()), **st}
+            with open(MILESTONE_FILE, "w", encoding="utf-8") as f:
+                json.dump(sent, f, ensure_ascii=False, indent=1)
+        else:
+            ok = False
+    return ok
 
 
 def main():
@@ -232,7 +298,7 @@ def main():
                   f, ensure_ascii=False, indent=1, default=str)
     print("\n".join(f"{n}: {s}" for n, s in grp))
 
-    if not send_email("מעקב אותות שבועי מול SPY", "ראה גרסת HTML", html_body=email_html(grp, len(df))):
+    if not send_milestones(df):
         raise SystemExit(1)
 
 
