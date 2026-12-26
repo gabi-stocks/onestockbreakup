@@ -1,7 +1,9 @@
 name: Weekly signal tracker
 
 # Measures every logged scanner signal (reversal checker + capitulation
-# scanner) against SPY at 5/10/20/60 trading days and emails a short summary.
+# scanner) against SPY at 5/10/20/60 trading days and commits the report.
+# No email: the mail secrets are deliberately not passed to the script,
+# so mailer.py skips sending.
 on:
   schedule:
     - cron: '0 8 * * 6'     # Saturday 08:00 UTC (10:00 Israel, winter)
@@ -28,10 +30,6 @@ jobs:
         run: pip install yfinance pandas numpy lxml requests
 
       - name: Measure signals
-        env:
-          GMAIL_USER: ${{ secrets.GMAIL_USER }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          MAIL_TO: ${{ secrets.MAIL_TO }}
         run: python signal_tracker.py
 
       - name: Commit report
