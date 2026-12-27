@@ -399,14 +399,44 @@ def routine_prospectus(form, bank):
     return bank and form.startswith(("424B2", "S-3", "F-3"))
 
 
+_CIK = {"map": None}
+
+
+def sec_cik(ticker):
+    """The company's SEC number (CIK). EDGAR's company search does not recognise the
+    symbols of many newer listings and answers with an HTML page instead of a feed.
+    Falls back to the symbol itself when the list is unavailable."""
+    if _CIK["map"] is None:
+        _CIK["map"] = {}
+        for attempt in range(2):
+            try:
+                raw = json.loads(http_get("https://www.sec.gov/files/company_tickers.json", ua=SEC_UA).decode("utf-8"))
+                _CIK["map"] = {v["ticker"].upper(): f'{int(v["cik_str"]):010d}' for v in raw.values()}
+                print(f"SEC company list: {len(_CIK['map'])} symbols")
+                break
+            except Exception as e:
+                print(f"SEC company list failed (attempt {attempt + 1}): {e}")
+                time.sleep(2)
+    return _CIK["map"].get(ticker.upper().replace(".", "-"), ticker)
+
+
+def sec_get(url):
+    """One retry: EDGAR occasionally times out or answers 5xx."""
+    try:
+        return http_get(url, ua=SEC_UA)
+    except Exception:
+        time.sleep(2)
+        return http_get(url, ua=SEC_UA)
+
+
 def sec_filings(ticker, since, bank=False):
     url = ("https://www.sec.gov/cgi-bin/browse-edgar?" + urllib.parse.urlencode(
         # A bank's note prospectuses fill the whole list and hide its 8-Ks, so ask for those directly.
-        {"action": "getcompany", "CIK": ticker, "type": "8-K" if bank else "", "dateb": "", "owner": "include",
+        {"action": "getcompany", "CIK": sec_cik(ticker), "type": "8-K" if bank else "", "dateb": "", "owner": "include",
          "count": "100", "output": "atom"}))
     out = []
     try:
-        raw = http_get(url, ua=SEC_UA)
+        raw = sec_get(url)
         time.sleep(0.15)  # SEC fair-access limit
         root = ET.fromstring(raw)
     except Exception as e:
