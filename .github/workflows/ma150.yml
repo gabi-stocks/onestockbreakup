@@ -29,6 +29,10 @@ jobs:
       - name: Install dependencies
         run: pip install yfinance pandas numpy requests
 
+      # Stocks deleted on the dashboard since the last sync; on any problem nothing changes.
+      - name: Apply deletions made on the dashboard
+        run: python sync_removed.py
+
       - name: Compute MA150 crosses
         run: python ma150.py
 
@@ -36,7 +40,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/ma150.md reports/ma150.json
+          git add reports/ma150.md reports/ma150.json tickers.txt removed.txt
           git commit -m "ma150 report $(date -u +%F) $(date -u +%H:%M)" || { echo "no changes"; exit 0; }
           for i in 1 2 3; do
             git pull --rebase origin main && git push && break

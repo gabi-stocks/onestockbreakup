@@ -40,6 +40,10 @@ jobs:
       - name: Install dependencies
         run: pip install yfinance pandas numpy
 
+      # Stocks deleted on the dashboard since the last sync; on any problem nothing changes.
+      - name: Apply deletions made on the dashboard
+        run: python sync_removed.py
+
       - name: Build and email the news digest (+ JSON for the dashboard)
         env:
           SCHEDULE: ${{ github.event.schedule }}
@@ -67,7 +71,7 @@ jobs:
           [ -f reports/news_latest.json ] || { echo "no news file this run"; exit 0; }
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/news_latest.json
+          git add reports/news_latest.json tickers.txt removed.txt
           git commit -m "news digest $(date -u +%F)" || { echo "no changes"; exit 0; }
           for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
           echo "::warning::could not push news_latest.json"

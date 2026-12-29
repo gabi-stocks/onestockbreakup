@@ -28,6 +28,10 @@ jobs:
       - name: Install dependencies
         run: pip install yfinance pandas numpy lxml requests
 
+      # Stocks deleted on the dashboard since the last sync; on any problem nothing changes.
+      - name: Apply deletions made on the dashboard
+        run: python sync_removed.py
+
       # RS ratings + one market-state verdict, read by the checker below and by
       # other scanners. A failure here never blocks the checker (it then just
       # shows no RS / market state in the email).
@@ -63,7 +67,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add reports/ || true
+          git add reports/ tickers.txt removed.txt || true
           git commit -m "reversal report $(date -u +%F) $(date -u +%H:%M)" || { echo "no changes"; exit 0; }
           for i in 1 2 3; do
             git pull --rebase origin main && git push && break
