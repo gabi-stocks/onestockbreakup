@@ -1,16 +1,18 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "state": "caution",
   "reasons": [
-    "6 ימי הפצה ב-25 הימים האחרונים"
+    "SPY מתחת ל-MA50",
+    "5 ימי הפצה ב-25 הימים האחרונים",
+    "SPY מתחת ל-MA200"
   ],
-  "spy_close": 738.58,
-  "spy_above_ma50": true,
-  "spy_above_ma200": true,
-  "pct_above_ma50": 51.7,
-  "pct_above_ma200": 57.9,
-  "distribution_days_25": 6,
+  "spy_close": 736.27,
+  "spy_above_ma50": false,
+  "spy_above_ma200": false,
+  "pct_above_ma50": 50.1,
+  "pct_above_ma200": 56.3,
+  "distribution_days_25": 5,
   "incomplete_session": null,
-  "session": "2026-12-28",
+  "session": "2026-12-29",
   "stale_tickers": []
 }
