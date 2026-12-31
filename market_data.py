@@ -3,7 +3,7 @@ market_data.py
 --------------
 Shared data helpers for the scanners (added 2026-12-21, phase 2):
 
-  * get_universe()        - S&P 500 + Nasdaq-100 tickers (Wikipedia)
+  * get_universe()        - S&P 500 + Nasdaq-100 tickers (see universe.py)
   * bulk_history()        - daily OHLCV for many tickers in a few batched
                             yf.download calls (instead of one request per ticker)
   * rs_score()/rs_rating() - IBD-style Relative Strength rating 1..99
@@ -22,20 +22,13 @@ flatters results (delisted losers are missing) - read backtests with that in min
 
 import time
 from datetime import datetime
-from io import StringIO
 from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
-import requests
 import yfinance as yf
 
-WIKI_HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-                              "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
-WIKI_SOURCES = [
-    ("https://en.wikipedia.org/wiki/List_of_S%26P_500_companies", "Symbol"),
-    ("https://en.wikipedia.org/wiki/Nasdaq-100", "Ticker"),
-]
+import universe
 
 # trading-day lookbacks for the RS score
 RS_WEIGHTS = {63: 0.4, 126: 0.2, 189: 0.2, 252: 0.2}
@@ -43,20 +36,12 @@ RS_MIN = 70               # "leader" threshold used in the reports
 
 
 # ---------------------------------------------------------------- universe
-def get_universe(min_size=400):
-    tickers = []
-    for url, col in WIKI_SOURCES:
-        try:
-            html = requests.get(url, headers=WIKI_HEADERS, timeout=30).text
-            for t in pd.read_html(StringIO(html)):
-                if col in t.columns:
-                    tickers += t[col].dropna().astype(str).tolist()
-                    break
-        except Exception as e:
-            print(f"[universe] {url} failed: {e}")
-    tickers = sorted({t.strip().upper().replace(".", "-") for t in tickers if t.strip()})
-    if len(tickers) < min_size:
-        raise RuntimeError(f"universe too small ({len(tickers)}) - Wikipedia fetch failed")
+def get_universe():
+    """S&P 500 + Nasdaq-100. Raises RuntimeError if either index has no usable list."""
+    tickers, notes = universe.get_universe()
+    for name, date in notes:
+        print(f"[universe] {name}: using the list saved on {date}")
+    print(f"[universe] {len(tickers)} tickers")
     return tickers
 
 
