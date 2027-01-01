@@ -1,18 +1,19 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "state": "caution",
   "reasons": [
     "SPY מתחת ל-MA50",
-    "6 ימי הפצה ב-25 הימים האחרונים",
+    "7 ימי הפצה ב-25 הימים האחרונים",
+    "רק 36% מהמניות מעל MA50",
     "SPY מתחת ל-MA200"
   ],
-  "spy_close": 729.61,
+  "spy_close": 723.41,
   "spy_above_ma50": false,
   "spy_above_ma200": false,
-  "pct_above_ma50": 42.1,
-  "pct_above_ma200": 53.5,
-  "distribution_days_25": 6,
+  "pct_above_ma50": 35.7,
+  "pct_above_ma200": 49.2,
+  "distribution_days_25": 7,
   "incomplete_session": null,
-  "session": "2026-12-30",
+  "session": "2026-12-31",
   "stale_tickers": []
 }

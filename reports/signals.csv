@@ -84,3 +84,4 @@ date,system,ticker,setup,timing,rs,gate,close,earnings_in_window
 2026-12-22,reversal,GEHC,early,on_time,,caution,78.54,False
 2026-12-23,reversal,REMX,trigger,late,1,caution,47.56,
 2026-12-23,reversal,FLEX,trigger,late,18,caution,85.27,False
+2026-12-31,reversal,FCX,trigger,late,20,caution,56.3,True
