@@ -1,5 +1,5 @@
 {
-  "generated_at_israel": "2027-01-01 04:51",
+  "generated_at_israel": "2027-01-02 04:28",
   "source": "Yahoo Finance via yfinance (daily bars, auto_adjust=False)",
   "indexes": [
     {
@@ -7,10 +7,10 @@
       "name": "Nasdaq Composite",
       "name_he": "נאסד\"ק המורכב",
       "last_date": "2026-12-31",
-      "last_volume": 5893253000,
+      "last_volume": 6931840000,
       "prev_date": "2026-12-30",
       "prev_volume": 7900280000,
-      "change_pct": -25.4,
+      "change_pct": -12.26,
       "direction": "down"
     },
     {
@@ -18,7 +18,7 @@
       "name": "Dow Jones",
       "name_he": "דאו ג'ונס",
       "last_date": "2026-12-31",
-      "last_volume": 373683592,
+      "last_volume": 373680000,
       "prev_date": "2026-12-30",
       "prev_volume": 366920000,
       "change_pct": 1.84,
@@ -29,11 +29,11 @@
       "name": "S&P 500",
       "name_he": "S&P 500",
       "last_date": "2026-12-31",
-      "last_volume": 2139651000,
+      "last_volume": 4319710000,
       "prev_date": "2026-12-30",
       "prev_volume": 4120980000,
-      "change_pct": -48.08,
-      "direction": "down"
+      "change_pct": 4.82,
+      "direction": "up"
     }
   ],
   "errors": []
